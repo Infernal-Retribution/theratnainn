@@ -227,3 +227,201 @@ footer {
 .scrolled nav {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.35) 0%,
+    rgba(0, 0, 0, 0.15) 50%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+}
+
+/* ─── SECTIONS ─── */
+.section {
+  padding: 80px 2rem;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.gold-bar {
+  display: inline-block;
+  width: 48px;
+  height: 3px;
+  background: #be8c32;
+  margin-bottom: 1.25rem;
+}
+
+.label {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* ─── ROOM CARDS ─── */
+.room-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.room-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.room-card:hover img {
+  transform: scale(1.05);
+}
+
+.room-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.82) 0%,
+    transparent 55%
+  );
+}
+
+.room-card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.75rem;
+  color: #fff;
+}
+
+/* ─── FORM INPUTS ─── */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #535353;
+}
+
+.form-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid #cfc4c5;
+  padding: 0.6rem 0;
+  font-size: 0.95rem;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  color: #1b1b1b;
+  outline: none;
+  transition: border-color 0.25s;
+  width: 100%;
+}
+
+.form-input:focus {
+  border-bottom-color: #be8c32;
+}
+
+select.form-input {
+  appearance: none;
+  cursor: pointer;
+}
+
+/* ─── AMENITY ICONS ─── */
+.amenity-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: #1b1b1b;
+  color: #fff;
+  padding: 1rem 1.5rem;
+  font-size: 0.875rem;
+  z-index: 300;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all 0.4s ease;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.toast.show {
+  transform: none;
+  opacity: 1;
+}
+
+/* ─── MISC ─── */
+.gold-line {
+  width: 64px;
+  height: 4px;
+  background: #be8c32;
+  margin: 1rem 0;
+}
+
+.value-card {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  padding: 2rem;
+}
+
+.tag {
+  display: inline-block;
+  background: #000;
+  color: #fff;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  font-weight: 700;
+}
+
+.tag-gold {
+  background: #be8c32;
+}
+
+img {
+  display: block;
+}
