@@ -423,6 +423,49 @@ select.form-input {
   color: #000;
 }
 
+/* ─── PAYMENT BADGES ─── */
+.payment-option {
+  border: 2px solid #e2e2e2;
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.2s;
+}
+
+.payment-option:hover,
+.payment-option.selected {
+  border-color: #be8c32;
+  background: #fffbf0;
+}
+
+.payment-option .check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #cfc4c5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.payment-option.selected .check {
+  background: #be8c32;
+  border-color: #be8c32;
+}
+
+.payment-option.selected .check::after {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+}
+
 /* ─── GRID UTILITIES ─── */
 .grid-2 {
   display: grid;
