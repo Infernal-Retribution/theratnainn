@@ -84,7 +84,7 @@ const router = useRouter()
         </div>
         <div>
           <img
-            src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80"
+            src="/images/hotel-lobby.jpg"
             alt="Hotel lobby"
             style="width: 100%; aspect-ratio: 4/5; object-fit: cover"
           />
