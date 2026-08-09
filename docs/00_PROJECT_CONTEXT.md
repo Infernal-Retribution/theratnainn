@@ -46,7 +46,7 @@ Living source of truth for the **staff portal rebuild**. Guest-site facts remain
 | 1 | Feature extraction → `docs/02_FEATURES.md` | Done |
 | 2 | Connections & blueprint → `docs/03_BLUEPRINT.md` | Done |
 | 3 | Design system audit → `docs/04_DESIGN_AUDIT.md` | Done |
-| 4 | Consolidated build spec → `docs/05_BUILD_SPEC.md` | ☐ Not started — blocking decisions resolved, ready to begin |
+| 4 | Consolidated build spec → `docs/05_BUILD_SPEC.md` | Done |
 | 5 | Implementation (one panel at a time) | ☐ Not started |
 
 ### Phase 5 panel checklist (start only after Phase 4 confirmed)
@@ -121,6 +121,17 @@ Build FonePay only for v1, per DOCUMENTATION.md. Visa / Bank Transfer /
 UPI from the payment_verification blueprint are DEFERRED — do not build
 UI for them yet. Carry forward as backlog item in 05_BUILD_SPEC.md so
 they are not silently dropped.
+
+**Tech stack (resolves former OQ4):**
+The staff portal will be built as Vue 3 (Composition API) routes inside
+the EXISTING guest-facing Vue app — not a separate HTML site. Routes
+live under a `/staff` path prefix. Vue Router handles role-gated access
+(Super Admin / Staff, per the role matrix already in this file). Since
+no backend/database exists yet, this build phase uses a mocked data
+layer (plain JS objects or a simple Pinia store) standing in for real
+API calls — every panel must be built so that swapping mock data for a
+real API later (per DATABASE_SCHEMA.md) doesn't require restructuring
+the component.
 
 ---
 
