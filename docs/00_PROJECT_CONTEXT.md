@@ -2,6 +2,8 @@
 
 Living source of truth for the **staff portal rebuild**. Guest-site facts remain in root [`PROJECT_CONTEXT.md`](../PROJECT_CONTEXT.md) and [`DOCUMENTATION.md`](../DOCUMENTATION.md) — cite those; do not re-derive them here.
 
+**Active working docs from this point forward: this file and 05_BUILD_SPEC.md only. Phases 0–3 outputs are archived for reference, not for active editing.**
+
 ---
 
 ## Established project facts (do not re-verify)
@@ -42,10 +44,10 @@ Living source of truth for the **staff portal rebuild**. Guest-site facts remain
 
 | Phase | Name | Status |
 |-------|------|--------|
-| 0 | Inventory → `docs/01_INVENTORY.md` | Done |
-| 1 | Feature extraction → `docs/02_FEATURES.md` | Done |
-| 2 | Connections & blueprint → `docs/03_BLUEPRINT.md` | Done |
-| 3 | Design system audit → `docs/04_DESIGN_AUDIT.md` | Done |
+| 0 | Inventory → `docs/archive/01_INVENTORY.md` (archived — see /docs/archive/) | Done |
+| 1 | Feature extraction → `docs/archive/02_FEATURES.md` (archived — see /docs/archive/) | Done |
+| 2 | Connections & blueprint → `docs/archive/03_BLUEPRINT.md` (archived — see /docs/archive/) | Done |
+| 3 | Design system audit → `docs/archive/04_DESIGN_AUDIT.md` (archived — see /docs/archive/) | Done |
 | 4 | Consolidated build spec → `docs/05_BUILD_SPEC.md` | Done |
 | 5 | Implementation (one panel at a time) | ☐ Not started |
 
@@ -53,20 +55,20 @@ Living source of truth for the **staff portal rebuild**. Guest-site facts remain
 
 | Order | Panel / folder | Status |
 |-------|----------------|--------|
-| 1 | `staff_login_hotel_the_ratna_inn` | ☐ |
-| 2 | `staff_dashboard` | ☐ |
-| 3 | `bookings_management` | ☐ |
-| 4 | `check_in_out` | ☐ |
-| 5 | `rooms_management` | ☐ |
-| 6 | `housekeeping_maintenance` | ☐ |
-| 7 | `guests_database` / `customer_database` | ☐ |
-| 8 | `payment_verification` | ☐ |
-| 9 | `revenue_dashboard` | ☐ |
-| 10 | `menu_management` / `guest_orders_management` | ☐ |
-| 11 | `messages` | ☐ |
-| 12 | `staff_management` | ☐ |
-| 13 | `system_settings` | ☐ |
-| 14 | `ratna_heritage` | ☐ |
+| 1 | `staff_dashboard` | ☐ |
+| 2 | `bookings_management` | ☐ |
+| 3 | `check_in_out` | ☐ |
+| 4 | `rooms_management` | ☐ |
+| 5 | `housekeeping_maintenance` | ☐ |
+| 6 | `guests_database` / `customer_database` | ☐ |
+| 7 | `payment_verification` | ☐ |
+| 8 | `revenue_dashboard` | ☐ |
+| 9 | `menu_management` / `guest_orders_management` | ☐ |
+| 10 | `messages` | ☐ |
+| 11 | `staff_management` | ☐ |
+| 12 | `system_settings` | ☐ |
+| 13 | `ratna_heritage` | ☐ |
+| 14 | `staff_login_hotel_the_ratna_inn` — paused — dev role switcher used instead, see Decisions. | ☐ |
 
 ---
 
@@ -132,6 +134,26 @@ layer (plain JS objects or a simple Pinia store) standing in for real
 API calls — every panel must be built so that swapping mock data for a
 real API later (per DATABASE_SCHEMA.md) doesn't require restructuring
 the component.
+
+**Auth/Authorization: DEFERRED (supersedes Phase 5.0 router-guard plan)**
+Real login gating, redirects, and role enforcement are NOT built yet.
+Reason: need to visually verify each panel works before wiring access
+control around it. Replacement approach for now:
+- No `beforeEach` redirect guard. Every /staff/* route is directly
+  reachable without logging in.
+- Mock session (`src/data/staff/session.js`) stays, but instead of a
+  real login form gating it, add a simple DEV-ONLY role switcher
+  (e.g. a small dropdown fixed in the StaffLayout sidebar/topbar:
+  "Viewing as: Super Admin / Staff") that just sets session.role
+  directly, so panels can be tested under both roles without a login
+  step.
+- staff_login_hotel_the_ratna_inn panel build is PAUSED — not skipped
+  permanently, just moved to the end of the build order, after all
+  other panels are visually working. Real auth (login form wired to
+  a real check, redirects, session persistence) comes back as its own
+  phase once the dev role switcher is no longer needed.
+- Sidebar nav items still filter by role (per existing role matrix) so
+  you can see the role-gating UI behavior even without real auth.
 
 ---
 
