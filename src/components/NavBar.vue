@@ -62,18 +62,55 @@ function go(path) {
           Book Now
         </button>
       </div>
-      <button class="hamburger" id="hamburger" @click="mobileOpen = !mobileOpen">
+      <button
+        class="hamburger"
+        id="hamburger"
+        type="button"
+        aria-label="Open menu"
+        @click="mobileOpen = !mobileOpen"
+      >
         <span></span><span></span><span></span>
       </button>
     </div>
     <div class="mobile-menu" id="mobile-menu" :class="{ open: mobileOpen }">
-      <a class="nav-link" @click="go('/')">Home</a>
-      <a class="nav-link" @click="go('/rooms')">Rooms</a>
-      <a class="nav-link" @click="go('/seminar')">Seminar Hall</a>
-      <a class="nav-link" @click="go('/dining')">Restaurant</a>
-      <a class="nav-link" @click="go('/about')">About Us</a>
+      <router-link
+        class="nav-link"
+        :class="{ active: route.path === '/' }"
+        to="/"
+        @click="mobileOpen = false"
+        >Home</router-link
+      >
+      <router-link
+        class="nav-link"
+        :class="{ active: route.path === '/rooms' }"
+        to="/rooms"
+        @click="mobileOpen = false"
+        >Rooms</router-link
+      >
+      <router-link
+        class="nav-link"
+        :class="{ active: route.path === '/seminar' }"
+        to="/seminar"
+        @click="mobileOpen = false"
+        >Seminar Hall</router-link
+      >
+      <router-link
+        class="nav-link"
+        :class="{ active: route.path === '/dining' }"
+        to="/dining"
+        @click="mobileOpen = false"
+        >Restaurant</router-link
+      >
+      <router-link
+        class="nav-link"
+        :class="{ active: route.path === '/about' }"
+        to="/about"
+        @click="mobileOpen = false"
+        >About Us</router-link
+      >
       <button
         class="btn-primary"
+        type="button"
         style="margin-top: 0.5rem"
         @click="go('/booking')"
       >

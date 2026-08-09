@@ -16,12 +16,29 @@ body {
 }
 
 .material-symbols-outlined {
+  font-family: 'Material Symbols Outlined', sans-serif;
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
   font-variation-settings:
     'FILL' 0,
     'wght' 400,
     'GRAD' 0,
     'opsz' 24;
   vertical-align: middle;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
 }
 
 a {
@@ -56,6 +73,8 @@ nav {
   color: #000;
   cursor: pointer;
   text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .nav-links {
@@ -77,6 +96,8 @@ nav {
   transition:
     color 0.2s,
     border-color 0.2s;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .nav-link:hover,
@@ -96,6 +117,8 @@ nav {
   border: none;
   cursor: pointer;
   transition: background 0.2s;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .btn-primary:hover {
@@ -113,6 +136,8 @@ nav {
   border: 1.5px solid #000;
   cursor: pointer;
   transition: all 0.2s;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .btn-outline:hover {
@@ -146,6 +171,8 @@ nav {
   flex-direction: column;
   gap: 5px;
   padding: 4px;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .hamburger span {
@@ -154,6 +181,7 @@ nav {
   height: 2px;
   background: #000;
   transition: all 0.3s;
+  pointer-events: none;
 }
 
 .mobile-menu {
