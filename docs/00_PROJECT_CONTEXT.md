@@ -46,7 +46,7 @@ Living source of truth for the **staff portal rebuild**. Guest-site facts remain
 | 1 | Feature extraction → `docs/02_FEATURES.md` | Done |
 | 2 | Connections & blueprint → `docs/03_BLUEPRINT.md` | Done |
 | 3 | Design system audit → `docs/04_DESIGN_AUDIT.md` | Done |
-| 4 | Consolidated build spec → `docs/05_BUILD_SPEC.md` | ☐ Not started — **await user confirmation of Phases 0–3** |
+| 4 | Consolidated build spec → `docs/05_BUILD_SPEC.md` | ☐ Not started — blocking decisions resolved, ready to begin |
 | 5 | Implementation (one panel at a time) | ☐ Not started |
 
 ### Phase 5 panel checklist (start only after Phase 4 confirmed)
@@ -70,22 +70,73 @@ Living source of truth for the **staff portal rebuild**. Guest-site facts remain
 
 ---
 
+## Decisions
+
+**Nav shells (resolves former OQ5):**
+Single portal, role-gated. "Management Suite" and "Super Admin" blueprint
+shells are NOT two products — they are role-filtered views of one shell.
+Two roles only: **Super Admin** and **Staff** (no separate Front
+Desk/Housekeeping roles — confirmed by user, staff duties overlap).
+
+Role matrix (proposed — re-verify against 02_FEATURES.md's Role column
+per-panel when writing 05_BUILD_SPEC.md; flag DISCREPANCY if evidence
+conflicts rather than silently overriding):
+
+| Panel | Super Admin | Staff |
+|---|---|---|
+| dashboard | ✅ | ✅ |
+| bookings_management | ✅ | ✅ |
+| check_in_out | ✅ | ✅ |
+| rooms_management | ✅ | ✅ |
+| housekeeping_maintenance | ✅ | ✅ |
+| guests_database (in-house) | ✅ | ✅ |
+| customer_database (master CRM) | ✅ | ❌ |
+| payment_verification | ✅ | ❌ |
+| revenue_dashboard | ✅ | ❌ |
+| menu_management | ✅ | ❌ |
+| guest_orders_management | ✅ | ✅ |
+| messages | ✅ | ✅ |
+| staff_management | ✅ | ❌ |
+| system_settings | ✅ | ❌ |
+
+Note: `guest_orders_management` Staff-access and `customer_database`
+Admin-only are user judgment calls, not re-derived from blueprint nav
+evidence (blueprint places both in the "Super Admin" shell) — flagged
+here so they aren't mistaken for verified facts.
+
+**Guest panel split (resolves former OQ6):**
+- `guests_database` panel = CURRENT / IN-HOUSE guests only (active
+  booking / currently checked in). Live view derived from
+  `bookings_management` + `check_in_out` state, NOT a standalone table.
+- `customer_database` panel = MASTER guest record — every guest, past
+  and present (the CRM). Canonical guest schema source.
+- DOCUMENTATION.md's single `guests` panel is now effectively two
+  panels — flag as a doc-update TODO, not a build blocker.
+- The "Guest Requests" nav-active label on customer_database (see
+  02_FEATURES.md) is NOT resolved by this decision — may point to a
+  still-missing screen. Stays open, see Open Questions (former OQ13).
+
+**Payment methods (resolves former OQ10):**
+Build FonePay only for v1, per DOCUMENTATION.md. Visa / Bank Transfer /
+UPI from the payment_verification blueprint are DEFERRED — do not build
+UI for them yet. Carry forward as backlog item in 05_BUILD_SPEC.md so
+they are not silently dropped.
+
+---
+
 ## Open Questions
 
 1. Briefing referred to `screen.jpg`; on-disk assets are `screen.png` for every folder that has a screenshot. Prefer which name in citations going forward? (Current convention: cite the real path `screen.png`.)
 2. Briefing said “14 folders”; filesystem has 16 named folders under `staffp blueprint/` (including `ratna_heritage`). Which two (if any) are out of rebuild scope?
 3. `ratna_heritage/` has only `DESIGN.md` — no `code.html` / screenshot. Is it a design-token source only, or is a UI screen missing? *(Phase 0–3 treat as token source only.)*
 4. Root `PROJECT_CONTEXT.md` still says staff portal is out of scope for the Vue guest app. Should staff rebuild live as separate HTML, Vue routes, or another stack? **NOT YET VERIFIED** beyond this docs track.
-5. **Dual nav shells:** “Management Suite” vs “Super Admin” appear across blueprints with different panel sets (`docs/03_BLUEPRINT.md`). Merge by role, or two products?
-6. **`customer_database` vs `guests_database`:** both guest registries; different fields/stats/shells. Which maps to DOCUMENTATION `guests`, or both?
-7. **`menu_management` / `guest_orders_management`:** in Super Admin nav blueprints but absent from `DOCUMENTATION.md` panel table — add as new panels?
-8. **Login post-auth target:** `staff_login_hotel_the_ratna_inn/code.html` has no href to dashboard/admin after Sign In.
-9. **Walk-in form:** `DOCUMENTATION.md` describes walk-in on check-in; `check_in_out` inventory has no walk-in form.
-10. **Payment methods:** DOCUMENTATION emphasizes FonePay; `payment_verification` shows Visa / Bank Transfer / UPI.
-11. **Currency:** blueprints mix `$` and `₹`; guest site/docs use NPR/`रू`.
-12. **Settings address:** `system_settings` footer shows New Delhi; guest project context is Dharan, Nepal (`PROJECT_CONTEXT.md`).
-13. **Guest Requests:** Management Suite nav item; only `customer_database` page uses it as active — is a distinct Guest Requests screen missing?
-14. Confirmed HTML↔PNG content DISCREPANCIES to resolve in build: payment `+12%` vs `-12%`; revenue chart bars vs empty; Marcus stars 4 vs 5 (`docs/01_INVENTORY.md`).
+5. **`menu_management` / `guest_orders_management`:** in Super Admin nav blueprints but absent from `DOCUMENTATION.md` panel table — add as new panels?
+6. **Login post-auth target:** `staff_login_hotel_the_ratna_inn/code.html` has no href to dashboard/admin after Sign In.
+7. **Walk-in form:** `DOCUMENTATION.md` describes walk-in on check-in; `check_in_out` inventory has no walk-in form.
+8. **Currency:** blueprints mix `$` and `₹`; guest site/docs use NPR/`रू`.
+9. **Settings address:** `system_settings` footer shows New Delhi; guest project context is Dharan, Nepal (`PROJECT_CONTEXT.md`).
+10. **Guest Requests:** Management Suite nav item; only `customer_database` page uses it as active — is a distinct Guest Requests screen missing?
+11. Confirmed HTML↔PNG content DISCREPANCIES to resolve in build: payment `+12%` vs `-12%`; revenue chart bars vs empty; Marcus stars 4 vs 5 (`docs/01_INVENTORY.md`).
 
 ---
 
