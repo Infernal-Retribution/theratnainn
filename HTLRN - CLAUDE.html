@@ -1,0 +1,3951 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotel The Ratna Inn | Dharan, Nepal</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: "#BE8C32",
+              "gold-light": "#fec566",
+              "gold-dark": "#7e5700",
+              surface: "#f9f9f9",
+              "surface-container": "#eeeeee",
+              "on-surface": "#1b1b1b",
+              "on-surface-variant": "#4c4546",
+              "outline-variant": "#cfc4c5",
+            },
+            fontFamily: {
+              serif: ["Noto Serif", "serif"],
+              sans: ["Be Vietnam Pro", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Be Vietnam Pro", sans-serif;
+        background: #f9f9f9;
+        color: #1b1b1b;
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+        vertical-align: middle;
+      }
+
+      /* ─── PAGE SYSTEM ─── */
+      .page {
+        display: none;
+        min-height: 100vh;
+      }
+      .page.active {
+        display: block;
+      }
+
+      /* ─── NAV ─── */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(249, 249, 249, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid #e2e2e2;
+      }
+      .nav-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .nav-logo {
+        font-family: "Noto Serif", serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #000;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+      }
+      .nav-link {
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: #535353;
+        cursor: pointer;
+        text-decoration: none;
+        border-bottom: 2px solid transparent;
+        padding-bottom: 2px;
+        transition:
+          color 0.2s,
+          border-color 0.2s;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        color: #be8c32;
+        border-bottom-color: #be8c32;
+      }
+      .btn-primary {
+        background: #000;
+        color: #fff;
+        padding: 0.65rem 1.5rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .btn-primary:hover {
+        background: #be8c32;
+      }
+      .btn-outline {
+        background: transparent;
+        color: #000;
+        padding: 0.65rem 1.5rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-weight: 600;
+        border: 1.5px solid #000;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn-outline:hover {
+        background: #000;
+        color: #fff;
+      }
+      .btn-gold {
+        background: #be8c32;
+        color: #fff;
+        padding: 0.65rem 1.5rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .btn-gold:hover {
+        background: #7e5700;
+      }
+
+      /* ─── HAMBURGER ─── */
+      .hamburger {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        flex-direction: column;
+        gap: 5px;
+        padding: 4px;
+      }
+      .hamburger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: #000;
+        transition: all 0.3s;
+      }
+      .mobile-menu {
+        display: none;
+        background: #fff;
+        border-top: 1px solid #e2e2e2;
+        padding: 1rem 2rem 1.5rem;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .mobile-menu.open {
+        display: flex;
+      }
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+      }
+
+      /* ─── HERO ─── */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+      }
+      .hero img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.35) 0%,
+          rgba(0, 0, 0, 0.15) 50%,
+          rgba(0, 0, 0, 0.6) 100%
+        );
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        color: #fff;
+      }
+
+      /* ─── SECTIONS ─── */
+      .section {
+        padding: 80px 2rem;
+      }
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+      .gold-bar {
+        display: inline-block;
+        width: 48px;
+        height: 3px;
+        background: #be8c32;
+        margin-bottom: 1.25rem;
+      }
+      .label {
+        font-size: 0.7rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+
+      /* ─── ROOM CARDS ─── */
+      .room-card {
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .room-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.7s ease;
+      }
+      .room-card:hover img {
+        transform: scale(1.05);
+      }
+      .room-card-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.82) 0%,
+          transparent 55%
+        );
+      }
+      .room-card-info {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 1.75rem;
+        color: #fff;
+      }
+
+      /* ─── FORM INPUTS ─── */
+      .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .form-label {
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: #535353;
+      }
+      .form-input {
+        background: transparent;
+        border: none;
+        border-bottom: 1.5px solid #cfc4c5;
+        padding: 0.6rem 0;
+        font-size: 0.95rem;
+        font-family: "Be Vietnam Pro", sans-serif;
+        color: #1b1b1b;
+        outline: none;
+        transition: border-color 0.25s;
+        width: 100%;
+      }
+      .form-input:focus {
+        border-bottom-color: #be8c32;
+      }
+      select.form-input {
+        appearance: none;
+        cursor: pointer;
+      }
+
+      /* ─── AMENITY ICONS ─── */
+      .amenity-icon {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.75rem;
+      }
+
+      /* ─── FOOTER ─── */
+      footer {
+        background: #000;
+        color: #fff;
+        padding: 4rem 2rem 2rem;
+      }
+      .footer-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3rem;
+        margin-bottom: 3rem;
+      }
+      @media (max-width: 768px) {
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 480px) {
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .footer-link {
+        display: block;
+        color: #9ca3af;
+        font-size: 0.875rem;
+        text-decoration: none;
+        margin-bottom: 0.75rem;
+        transition: color 0.2s;
+        font-family: "Noto Serif", serif;
+      }
+      .footer-link:hover {
+        color: #be8c32;
+      }
+
+      /* ─── MODAL ─── */
+      .modal-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        z-index: 200;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+      .modal-backdrop.open {
+        display: flex;
+      }
+      .modal {
+        background: #fff;
+        max-width: 540px;
+        width: 100%;
+        padding: 2.5rem;
+        position: relative;
+        animation: modalIn 0.25s ease;
+      }
+      @keyframes modalIn {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .modal-close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1.5rem;
+        color: #535353;
+      }
+
+      /* ─── TOAST ─── */
+      .toast {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        background: #1b1b1b;
+        color: #fff;
+        padding: 1rem 1.5rem;
+        font-size: 0.875rem;
+        z-index: 300;
+        transform: translateY(80px);
+        opacity: 0;
+        transition: all 0.4s ease;
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .toast.show {
+        transform: none;
+        opacity: 1;
+      }
+
+      /* ─── PRICE ESTIMATOR ─── */
+      .price-display {
+        font-family: "Noto Serif", serif;
+        font-size: 2.5rem;
+        color: #000;
+      }
+
+      /* ─── PAYMENT BADGES ─── */
+      .payment-option {
+        border: 2px solid #e2e2e2;
+        padding: 1rem 1.5rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        transition: all 0.2s;
+      }
+      .payment-option:hover,
+      .payment-option.selected {
+        border-color: #be8c32;
+        background: #fffbf0;
+      }
+      .payment-option .check {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid #cfc4c5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+        flex-shrink: 0;
+      }
+      .payment-option.selected .check {
+        background: #be8c32;
+        border-color: #be8c32;
+      }
+      .payment-option.selected .check::after {
+        content: "";
+        display: block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #fff;
+      }
+
+      /* ─── GRID UTILITIES ─── */
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 1.5rem;
+      }
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+      }
+      @media (max-width: 900px) {
+        .grid-3 {
+          grid-template-columns: 1fr 1fr;
+        }
+        .grid-4 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 640px) {
+        .grid-2,
+        .grid-3,
+        .grid-4 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ─── MISC ─── */
+      .gold-line {
+        width: 64px;
+        height: 4px;
+        background: #be8c32;
+        margin: 1rem 0;
+      }
+      .value-card {
+        background: #fff;
+        border: 1px solid #e2e2e2;
+        padding: 2rem;
+      }
+      .tag {
+        display: inline-block;
+        background: #000;
+        color: #fff;
+        font-size: 0.65rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.3rem 0.75rem;
+        font-weight: 700;
+      }
+      .tag-gold {
+        background: #be8c32;
+      }
+      img {
+        display: block;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      /* ─── ACTIVE NAV ─── */
+      .scrolled nav {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ══════════════════════════════════════════════ -->
+    <!--  GLOBAL NAV -->
+    <!-- ══════════════════════════════════════════════ -->
+    <nav id="main-nav">
+      <div class="nav-inner">
+        <a class="nav-logo" onclick="showPage('home')">Hotel The Ratna Inn</a>
+        <div class="nav-links" id="nav-links">
+          <a class="nav-link active" id="nav-home" onclick="showPage('home')"
+            >Home</a
+          >
+          <a class="nav-link" id="nav-rooms" onclick="showPage('rooms')"
+            >Rooms</a
+          >
+          <a class="nav-link" id="nav-seminar" onclick="showPage('seminar')"
+            >Seminar Hall</a
+          >
+          <a class="nav-link" id="nav-dining" onclick="showPage('dining')"
+            >Restaurant</a
+          >
+          <a class="nav-link" id="nav-about" onclick="showPage('about')"
+            >About Us</a
+          >
+          <button
+            class="btn-outline"
+            onclick="showPage('booking')"
+            style="margin-left: 0.5rem"
+          >
+            Book Now
+          </button>
+        </div>
+        <button class="hamburger" id="hamburger" onclick="toggleMobile()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="mobile-menu" id="mobile-menu">
+        <a
+          class="nav-link"
+          onclick="
+            showPage('home');
+            toggleMobile();
+          "
+          >Home</a
+        >
+        <a
+          class="nav-link"
+          onclick="
+            showPage('rooms');
+            toggleMobile();
+          "
+          >Rooms</a
+        >
+        <a
+          class="nav-link"
+          onclick="
+            showPage('seminar');
+            toggleMobile();
+          "
+          >Seminar Hall</a
+        >
+        <a
+          class="nav-link"
+          onclick="
+            showPage('dining');
+            toggleMobile();
+          "
+          >Restaurant</a
+        >
+        <a
+          class="nav-link"
+          onclick="
+            showPage('about');
+            toggleMobile();
+          "
+          >About Us</a
+        >
+        <button
+          class="btn-primary"
+          style="margin-top: 0.5rem"
+          onclick="
+            showPage('booking');
+            toggleMobile();
+          "
+        >
+          Book Now
+        </button>
+      </div>
+    </nav>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!--  PAGE: HOME -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page active" id="page-home">
+      <!-- Hero -->
+      <div class="hero" style="height: 90vh">
+        <img
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnWk9E_3nvXY7MRxJSxWpSG2kJrNCvY_kOzg_NW2evIysvde2VHHhdGGuMVjVyL0zps0adDzp3wVH053FX2pkVeKafhSZZroWNtSToiDH2pCBgKxmslm7BCAVgoRgsIypoJH5LYDr0Shy449ZBAXwcHLLtdMQBGhAr63ADKprHJWUPMtdESIk6XEPhB8Rq6Fn-E7P-pLcXkIXrSsHotWgsvO6sjfip_gxOKK3BQEIv_kcu-2XPrE9kiIqC0tRQ6j_dvx05sH-E3ZU"
+          alt="Hotel exterior"
+        />
+        <div class="hero-overlay"></div>
+        <div
+          class="hero-content container"
+          style="padding: 0 2rem; width: 100%"
+        >
+          <div style="max-width: 600px">
+            <span
+              class="label"
+              style="
+                color: #be8c32;
+                letter-spacing: 0.25em;
+                display: block;
+                margin-bottom: 1rem;
+              "
+              >Welcome to Excellence</span
+            >
+            <h1
+              style="
+                font-family: &quot;Noto Serif&quot;, serif;
+                font-size: clamp(2.5rem, 5vw, 4.5rem);
+                line-height: 1.1;
+                font-weight: 400;
+                margin-bottom: 1.25rem;
+              "
+            >
+              A Sanctuary of<br />Quiet Luxury
+            </h1>
+            <p
+              style="
+                font-size: 1.1rem;
+                line-height: 1.7;
+                color: rgba(255, 255, 255, 0.88);
+                margin-bottom: 2rem;
+                max-width: 480px;
+              "
+            >
+              Experience the perfect blend of professional efficiency and
+              boutique warmth in the heart of Dharan.
+            </p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap">
+              <button
+                class="btn-primary"
+                onclick="showPage('rooms')"
+                style="padding: 1rem 2rem; font-size: 0.75rem"
+              >
+                Explore Rooms
+              </button>
+              <button
+                class="btn-outline"
+                onclick="showPage('about')"
+                style="
+                  padding: 1rem 2rem;
+                  font-size: 0.75rem;
+                  border-color: #fff;
+                  color: #fff;
+                "
+              >
+                Our Story
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Booking Bar -->
+      <div style="background: #000; color: #fff; padding: 1.5rem 2rem">
+        <div
+          class="container"
+          style="
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+          "
+        >
+          <div style="flex: 1; min-width: 140px">
+            <div
+              class="label"
+              style="color: #be8c32; font-size: 0.6rem; margin-bottom: 0.3rem"
+            >
+              Check-In
+            </div>
+            <input
+              type="date"
+              id="quick-checkin"
+              style="
+                background: transparent;
+                border: none;
+                border-bottom: 1px solid #535353;
+                color: #fff;
+                padding: 0.3rem 0;
+                font-family: &quot;Be Vietnam Pro&quot;, sans-serif;
+                font-size: 0.9rem;
+                width: 100%;
+                outline: none;
+              "
+            />
+          </div>
+          <div style="flex: 1; min-width: 140px">
+            <div
+              class="label"
+              style="color: #be8c32; font-size: 0.6rem; margin-bottom: 0.3rem"
+            >
+              Check-Out
+            </div>
+            <input
+              type="date"
+              id="quick-checkout"
+              style="
+                background: transparent;
+                border: none;
+                border-bottom: 1px solid #535353;
+                color: #fff;
+                padding: 0.3rem 0;
+                font-family: &quot;Be Vietnam Pro&quot;, sans-serif;
+                font-size: 0.9rem;
+                width: 100%;
+                outline: none;
+              "
+            />
+          </div>
+          <div style="flex: 1; min-width: 120px">
+            <div
+              class="label"
+              style="color: #be8c32; font-size: 0.6rem; margin-bottom: 0.3rem"
+            >
+              Guests
+            </div>
+            <select
+              style="
+                background: transparent;
+                border: none;
+                border-bottom: 1px solid #535353;
+                color: #fff;
+                padding: 0.3rem 0;
+                font-family: &quot;Be Vietnam Pro&quot;, sans-serif;
+                font-size: 0.9rem;
+                width: 100%;
+                outline: none;
+                appearance: none;
+              "
+            >
+              <option style="color: #000">1 Adult</option>
+              <option style="color: #000">2 Adults</option>
+              <option style="color: #000">2 Adults, 1 Child</option>
+            </select>
+          </div>
+          <div style="flex: 1; min-width: 120px">
+            <div
+              class="label"
+              style="color: #be8c32; font-size: 0.6rem; margin-bottom: 0.3rem"
+            >
+              Room Type
+            </div>
+            <select
+              style="
+                background: transparent;
+                border: none;
+                border-bottom: 1px solid #535353;
+                color: #fff;
+                padding: 0.3rem 0;
+                font-family: &quot;Be Vietnam Pro&quot;, sans-serif;
+                font-size: 0.9rem;
+                width: 100%;
+                outline: none;
+                appearance: none;
+              "
+            >
+              <option style="color: #000">Any</option>
+              <option style="color: #000">Standard</option>
+              <option style="color: #000">Deluxe</option>
+              <option style="color: #000">Suite</option>
+            </select>
+          </div>
+          <button
+            class="btn-gold"
+            onclick="showPage('booking')"
+            style="padding: 0.9rem 2rem; flex-shrink: 0"
+          >
+            Check Availability
+          </button>
+        </div>
+      </div>
+
+      <!-- Value Proposition -->
+      <div class="section">
+        <div class="container">
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 4rem;
+              align-items: center;
+              margin-bottom: 4rem;
+            "
+          >
+            <div>
+              <span
+                class="label"
+                style="color: #be8c32; margin-bottom: 0.5rem; display: block"
+                >Our Promise</span
+              >
+              <h2
+                style="
+                  font-family: &quot;Noto Serif&quot;, serif;
+                  font-size: clamp(2rem, 3.5vw, 3rem);
+                  font-weight: 400;
+                  line-height: 1.2;
+                  margin-bottom: 1rem;
+                "
+              >
+                Refined Spaces for Every Occasion
+              </h2>
+              <div class="gold-line"></div>
+              <p style="color: #4c4546; line-height: 1.7; font-size: 1.05rem">
+                From high-stakes corporate meetings to intimate culinary
+                experiences, we provide the canvas for your most significant
+                moments in Dharan.
+              </p>
+            </div>
+            <div
+              style="
+                background: #eeeeee;
+                padding: 2.5rem;
+                border-left: 4px solid #be8c32;
+              "
+            >
+              <span
+                class="material-symbols-outlined"
+                style="
+                  font-size: 3rem;
+                  color: #be8c32;
+                  margin-bottom: 1rem;
+                  display: block;
+                "
+                >workspace_premium</span
+              >
+              <h3
+                style="
+                  font-family: &quot;Noto Serif&quot;, serif;
+                  font-size: 1.5rem;
+                  margin-bottom: 0.75rem;
+                "
+              >
+                Dharan's Premier Stay
+              </h3>
+              <p style="color: #4c4546; line-height: 1.6">
+                Recognized as the leading boutique hotel for corporate and
+                leisure travelers visiting Dharan and Eastern Nepal.
+              </p>
+            </div>
+          </div>
+
+          <!-- Bento Grid -->
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: 1rem;
+            "
+          >
+            <div
+              class="room-card"
+              style="height: 380px"
+              onclick="showPage('seminar')"
+            >
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJcO27Ac7EvEeE2xpoXTdLoYd2GmZ1mnXGtVYbn4pF2AnN9Ixpq3kRcZmk_dRxvGQbgwSWb8LWSYxK9lPyEf95Lt3mI0d2fWnE-u7jgwQg-M-JaZ9-7RKD_nwL3kOPOvmaNbyAy9eNOAgrNfIAbSp1_BSLx57SfD3uie58gxF2RNjxe5ptSeaW23i-4tJNop-c0XwHIKlm4UzlN2bR_MppOnhUHIiQzqCLN2G9mFBkyqxKxQjSuyl_KNWjm3jYgi67JkExa3SlI48"
+                alt="Seminar Hall"
+                style="filter: grayscale(40%); transition: filter 0.5s"
+              />
+              <div class="room-card-overlay"></div>
+              <div class="room-card-info">
+                <h4
+                  style="
+                    font-family: &quot;Noto Serif&quot;, serif;
+                    font-size: 1.5rem;
+                    margin-bottom: 0.25rem;
+                  "
+                >
+                  Seminar Hall
+                </h4>
+                <p
+                  style="
+                    font-size: 0.7rem;
+                    letter-spacing: 0.12em;
+                    text-transform: uppercase;
+                    color: rgba(255, 255, 255, 0.7);
+                  "
+                >
+                  State-of-the-art facilities
+                </p>
+              </div>
+            </div>
+            <div
+              class="room-card"
+              style="height: 380px"
+              onclick="showPage('rooms')"
+            >
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqJdwpWLQuKivhGJjqui2LxDv5N0geDLeEsDyboxUCNkYo43TIr0YnFJSGUZ37K6fUJVXIqU-s1lD9XDpXdX7AYIPx5eRQwgo7Ys6l0djglfgHmzQm_XOA-0FIgV5dqf1d2LokNDNM1CArlaXzZwUvgYQkwlnWKJYHTqKADzpgDmwQ_ozfyBRE1c-mXiHnO_rDgRvj404hM2Q60e5vUORiR4PG5k42r5QDGavd0xNvLYtNms5LRkB_swHe98unj28h1RJuoszr3Ck"
+                alt="Luxury Rooms"
+                style="filter: grayscale(40%); transition: filter 0.5s"
+              />
+              <div class="room-card-overlay"></div>
+              <div class="room-card-info">
+                <h4
+                  style="
+                    font-family: &quot;Noto Serif&quot;, serif;
+                    font-size: 1.5rem;
+                    margin-bottom: 0.25rem;
+                  "
+                >
+                  Luxury Rooms
+                </h4>
+                <p
+                  style="
+                    font-size: 0.7rem;
+                    letter-spacing: 0.12em;
+                    text-transform: uppercase;
+                    color: rgba(255, 255, 255, 0.7);
+                  "
+                >
+                  Unmatched comfort
+                </p>
+              </div>
+            </div>
+            <div
+              class="room-card"
+              style="height: 380px"
+              onclick="showPage('dining')"
+            >
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGXWDPwwxtH4ugHy-272l95AgCdSPaKiBsQm_5VcfOxV7s0Bp1QIlCG2edibMJyFis-XtFn96dMD0kFkWQl_tqWofIDb_7mLZEJbWPiM1rE3HkJSZ-z2t-_TeXN8bvc5FTs_kQ-EwshIqwu4f5JhF4RACSU-aIg8ymBCOVta1JoWVxSVY7VFh5zAo6h8T4yT_fd9HHIldHFEC3MBZjLYcLsdVGaWxr_v-D1wzypCZdEWjW5jtwBLiNLDpz9t5VBrKq8nJI8ROvdr8"
+                alt="Restaurant"
+                style="filter: grayscale(40%); transition: filter 0.5s"
+              />
+              <div class="room-card-overlay"></div>
+              <div class="room-card-info">
+                <h4
+                  style="
+                    font-family: &quot;Noto Serif&quot;, serif;
+                    font-size: 1.5rem;
+                    margin-bottom: 0.25rem;
+                  "
+                >
+                  Restaurant
+                </h4>
+                <p
+                  style="
+                    font-size: 0.7rem;
+                    letter-spacing: 0.12em;
+                    text-transform: uppercase;
+                    color: rgba(255, 255, 255, 0.7);
+                  "
+                >
+                  Culinary mastery
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services Section -->
+      <div style="background: #fff; padding: 80px 2rem">
+        <div
+          class="container"
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+          "
+        >
+          <div>
+            <img
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPAaf7ySXTMAhAEKsWY_9Ig8xGlyyXYCdaxsip7w74_672osAPaW4d_AUOBaV5iEQlG33J61aW1G2MjsuFs9remDxUSDRs-0nQtmrmIMvQzclAS0pvgxnsiEg7bwvvuGM_7Vwrq7C0-GbWyQPZLwWk1jZeLY0dqC1Dqba7n87R1t9FalfUMlrxiKLFJ5Cudv55BZjIsKm_4j144MYlDfyiXDMD3U75GfotTebaNFmNeYkF9lS5HQLKOGMBMD-XZIzbqGHYp1-Eq-U"
+              alt="Service"
+              style="width: 100%; aspect-ratio: 4/5; object-fit: cover"
+            />
+          </div>
+          <div>
+            <span
+              class="label"
+              style="color: #be8c32; display: block; margin-bottom: 0.75rem"
+              >Our Services</span
+            >
+            <h2
+              style="
+                font-family: &quot;Noto Serif&quot;, serif;
+                font-size: clamp(1.8rem, 3vw, 2.75rem);
+                font-weight: 400;
+                line-height: 1.2;
+                margin-bottom: 2.5rem;
+              "
+            >
+              Where Business<br />Meets Leisure
+            </h2>
+            <div style="display: flex; flex-direction: column; gap: 2rem">
+              <div style="display: flex; gap: 1.25rem; align-items: flex-start">
+                <span
+                  class="material-symbols-outlined"
+                  style="
+                    color: #be8c32;
+                    font-size: 1.75rem;
+                    margin-top: 2px;
+                    flex-shrink: 0;
+                  "
+                  >meeting_room</span
+                >
+                <div>
+                  <h4
+                    style="
+                      font-size: 0.8rem;
+                      letter-spacing: 0.08em;
+                      text-transform: uppercase;
+                      font-weight: 700;
+                      margin-bottom: 0.5rem;
+                    "
+                  >
+                    Seminar Hall &amp; Events
+                  </h4>
+                  <p style="color: #4c4546; line-height: 1.65">
+                    Equipped with the latest conferencing technology and
+                    flexible layouts for up to 200 guests.
+                  </p>
+                </div>
+              </div>
+              <div style="display: flex; gap: 1.25rem; align-items: flex-start">
+                <span
+                  class="material-symbols-outlined"
+                  style="
+                    color: #be8c32;
+                    font-size: 1.75rem;
+                    margin-top: 2px;
+                    flex-shrink: 0;
+                  "
+                  >restaurant</span
+                >
+                <div>
+                  <h4
+                    style="
+                      font-size: 0.8rem;
+                      letter-spacing: 0.08em;
+                      text-transform: uppercase;
+                      font-weight: 700;
+                      margin-bottom: 0.5rem;
+                    "
+                  >
+                    The Ratna Kitchen
+                  </h4>
+                  <p style="color: #4c4546; line-height: 1.65">
+                    A menu celebrating local Nepali flavors alongside
+                    international cuisine, open for all guests.
+                  </p>
+                </div>
+              </div>
+              <div style="display: flex; gap: 1.25rem; align-items: flex-start">
+                <span
+                  class="material-symbols-outlined"
+                  style="
+                    color: #be8c32;
+                    font-size: 1.75rem;
+                    margin-top: 2px;
+                    flex-shrink: 0;
+                  "
+                  >hotel</span
+                >
+                <div>
+                  <h4
+                    style="
+                      font-size: 0.8rem;
+                      letter-spacing: 0.08em;
+                      text-transform: uppercase;
+                      font-weight: 700;
+                      margin-bottom: 0.5rem;
+                    "
+                  >
+                    Corporate Suites
+                  </h4>
+                  <p style="color: #4c4546; line-height: 1.65">
+                    Quiet, spacious rooms designed for both focus and relaxation
+                    with ergonomic workspaces.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <button
+              class="btn-primary"
+              onclick="showPage('rooms')"
+              style="margin-top: 2.5rem"
+            >
+              View All Rooms
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Newsletter -->
+      <div style="background: #eeeeee; padding: 80px 2rem; text-align: center">
+        <div class="container" style="max-width: 560px">
+          <h2
+            style="
+              font-family: &quot;Noto Serif&quot;, serif;
+              font-size: 2rem;
+              font-weight: 400;
+              margin-bottom: 0.75rem;
+            "
+          >
+            Stay Connected
+          </h2>
+          <p style="color: #4c4546; margin-bottom: 2rem; line-height: 1.6">
+            Subscribe to receive exclusive offers and updates from Hotel The
+            Ratna Inn.
+          </p>
+          <div style="display: flex; gap: 0">
+            <input
+              class="form-input"
+              type="email"
+              placeholder="Your email address"
+              style="
+                flex: 1;
+                border: none;
+                border-bottom: 2px solid #535353;
+                padding: 0.9rem 1rem;
+                background: #fff;
+              "
+            />
+            <button
+              class="btn-primary"
+              onclick="subscribeEmail()"
+              style="flex-shrink: 0"
+            >
+              Subscribe
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div id="footer-home"></div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!--  PAGE: ROOMS -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page" id="page-rooms">
+      <!-- Hero -->
+      <div class="hero" style="height: 480px">
+        <img
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLHzVnDVnR3XyChO5_x8ivExXKUdl2keM2jPtXomE74rt5VaNRxEeReR3gFxw6OwNhiAF4XE-VgocQ1WF4C3vxWGAHOvqpp2hRXXoKUQT1IVZKQzLU3sr-Z9XjJ0-FpyEeiwReI9AimS7sK7f0x9q8ivVhDRZx7scaXduKkvihTbrtjFmdlb0jgCMp8HY73z1OoDKBojc7_OU1A0zV-e3zsjNs46xrEnJVKHax9yqNPLmMfelr3TOj2-ZPxMargZ2Q8MzTqZwpFnc"
+          alt="Rooms hero"
+        />
+        <div class="hero-overlay"></div>
+        <div
+          class="hero-content"
+          style="text-align: center; width: 100%; padding: 0 2rem"
+        >
+          <span
+            class="label"
+            style="
+              color: #be8c32;
+              letter-spacing: 0.2em;
+              display: block;
+              margin-bottom: 0.75rem;
+            "
+            >Refined Comfort</span
+          >
+          <h1
+            style="
+              font-family: &quot;Noto Serif&quot;, serif;
+              font-size: clamp(2.5rem, 5vw, 4rem);
+              font-weight: 400;
+              margin-bottom: 0.75rem;
+            "
+          >
+            Our Accommodations
+          </h1>
+          <p style="font-size: 1.05rem; color: rgba(255, 255, 255, 0.85)">
+            17 meticulously designed rooms blending professional efficiency with
+            boutique warmth.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: flex-end;
+              border-left: 4px solid #be8c32;
+              padding-left: 2rem;
+              margin-bottom: 3.5rem;
+            "
+          >
+            <div>
+              <h2
+                style="
+                  font-family: &quot;Noto Serif&quot;, serif;
+                  font-size: clamp(1.8rem, 3vw, 2.75rem);
+                  font-weight: 400;
+                "
+              >
+                The Sanctuary Collection
+              </h2>
+              <p style="color: #4c4546; margin-top: 0.5rem; max-width: 520px">
+                Discover our collection of 17 rooms, each tailored to provide an
+                unparalleled stay for business and leisure travelers alike.
+              </p>
+            </div>
+            <div style="text-align: right; flex-shrink: 0; margin-left: 2rem">
+              <div
+                style="
+                  font-family: &quot;Noto Serif&quot;, serif;
+                  font-size: 3rem;
+                  color: #be8c32;
+                  line-height: 1;
+                "
+              >
+                17
+              </div>
+              <div class="label" style="color: #535353">Total Rooms</div>
+            </div>
+          </div>
+
+          <!-- Room Grid -->
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 2fr 1fr;
+              gap: 1rem;
+              margin-bottom: 1rem;
+            "
+          >
+            <!-- Deluxe King - Large -->
+            <div
+              class="room-card"
+              style="height: 440px"
+              onclick="openRoomModal('deluxe')"
+            >
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5tz3rznKgDO2ffTXNbAhGVoundwGFdBOcQ9uhfXtk8PefzzqIVfSQX2SbpspMnxyh7w7hqdHancYrFlA15g3RiSTHUcs3FekzkN5yAoP_te0BXkeR-uP6kXaqM3wm7QuSj_dDISgCe_IXpLaZ1KF3x392IlUXw-WHKlv1MDq4Ms3BbqTUn1gRGGT4Z581IZJyyen9h5fwnVgBJ7WA_rAlmd8AfFgAp0db0UjPHMB-e8Gyg8LaTe6OYLfpKXcyXSMjLoEk-0mfiaI"
+                alt="Deluxe King"
+              />
+              <div class="room-card-overlay"></div>
+              <div class="room-card-info">
+                <span class="tag tag-gold" style="margin-bottom: 0.75rem"
+                  >Most Popular</span
+                >
+                <h3
+                  style="
+                    font-family: &quot;Noto Serif&quot;, serif;
+                    font-size: 1.75rem;
+                    margin-bottom: 0.35rem;
+                  "
+                >
+                  Deluxe King Room
+                </h3>
+                <p
+                  style="
+                    color: rgba(255, 255, 255, 0.78);
+                    margin-bottom: 1rem;
+                    font-size: 0.9rem;
+                  "
+                >
+                  Spacious king bed with city views and premium amenities.
+                </p>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <div>
+                    <span
+                      style="
+                        font-size: 0.65rem;
+                        letter-spacing: 0.1em;
+                        text-transform: uppercase;
+                        color: rgba(255, 255, 255, 0.6);
+                      "
+                      >From</span
+                    >
+                    <div
+                      style="
+                        font-family: &quot;Noto Serif&quot;, serif;
+                        font-size: 1.5rem;
+                      "
+                    >
+                      रू 4,500<span
+                        style="
+                          font-size: 0.75rem;
+                          font-family: &quot;Be Vietnam Pro&quot;, sans-serif;
+                          color: rgba(255, 255, 255, 0.6);
+                        "
+                        >/night</span
+                      >
+                    </div>
+                  </div>
+                  <button
+                    class="btn-gold"
+                    style="font-size: 0.7rem; padding: 0.65rem 1.25rem"
+                    onclick="
+                      event.stopPropagation();
+                      showPage('booking');
+                    "
+                  >
+                    Book Now
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Twin Room -->
+            <div
+              class="room-card"
+              style="height: 440px"
+              onclick="openRoomModal('twin')"
+            >
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIi9PreH1zDa1UcfT_xH2OAxfZnC3T2WeL6mU_slFj_9hV7oRTgbJj1QXWXOyDc8lP51oCLg8lsts23yuBDbEr9b7a5UlALG2TDUKubZUUWSFz_-MYO15Sh4dqHyC2k3ABHC6vxaA-jV9nBs0CC5LixKvXT0HVehei0EOGqlzveteZaFLfgmbDxH1kx8PLjpBWYdARFhH22qqYL5gZVp6hCMVC3ccxLa5Naz0wsRoqvRIZAaNS00Ge8wj03UqQsNl1dqNiA9oda_w"
+                alt="Twin Room"
+              />
+              <div class="room-card-overlay"></div>
+              <div class="room-card-info">
+                <h3
+                  style="
+                    font-family: &quot;Noto Serif&quot;, serif;
+                    font-size: 1.5rem;
+                    margin-bottom: 0.25rem;
+                  "
+                >
+                  Luxury Twin
+                </h3>
+                <p
+                  style="
+                    color: rgba(255, 255, 255, 0.75);
+                    margin-bottom: 0.75rem;
+                    font-size: 0.85rem;
+                  "
+                >
+                  Perfect for colleagues or friends.
+                </p>
+                <div
+                  style="
+                    font-family: &quot;Noto Serif&quot;, serif;
+                    font-size: 1.25rem;
+                  "
+                >
+                  रू 3,800<span
+                    style="
+                      font-size: 0.7rem;
+                      font-family: &quot;Be Vietnam Pro&quot;, sans-serif;
+                      color: rgba(255, 255, 255, 0.6);
+                    "
+                    >/night</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1rem">
+            <!-- Studio -->
+            <div
+              class="room-card"
+              style="height: 340px"
+              onclick="openRoomModal('studio')"
+            >
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJeCPlcBd7XmjnOZJ0Vhmb13j3CJfkq09sB2W_Ud48FVUg4eTIvU2_m-vMX-ODJU551u8bquJ8EUx5EFgS8M6DLW-12AvaLjm1WtYqFOlFw8G9tI6J2sjoV38JcSvVMbzfFVsTN847HRctwWL_FHJ5yVRcg54XZaHYblxfFjLwXlkGwFa_EDl3C7RYK2RsfyP-MdkTew7i3D2NXHTbW83dLr1Uvotwla_KxLj2WTpluLOplmZ394-590-1l6nf4uLpUIBKaAHoERM"
+                alt="Studio"
+              />
+              <div class="room-card-overlay"></div>
+              <div class="room-card-info">
+                <h3
+                  style="
+                    font-family: &quot;Noto Serif&quot;, serif;
+                    font-size: 1.4rem;
+                    margin-bottom: 0.25rem;
+                  "
+                >
+                  Boutique Studio
+                </h3>
+                <span
+                  style="
+                    color: #be8c32;
+                    font-size: 0.7rem;
+                    letter-spacing: 0.1em;
+                    text-transform: uppercase;
+                  "
+                  >Cozy &amp; Quiet</span
+                >
+                <div
+                  style="
+                    margin-top: 0.5rem;
+                    font-family: &quot;Noto Serif&quot;, serif;
+                    font-size: 1.1rem;
+                  "
+                >
+                  रू 3,200<span
+                    style="
+                      font-size: 0.7rem;
+                      font-family: &quot;Be Vietnam Pro&quot;, sans-serif;
+                      color: rgba(255, 255, 255, 0.6);
+                    "
+                    >/night</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Royal Suite -->
+            <div
+              class="room-card"
+              style="height: 340px"
+              onclick="openRoomModal('suite')"
+            >
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7KWx9kWnrL7DGksgzdnVRyz_ZeHkbzQ_NYzRsx4arjTNXIezpOPF2VINy-YTfllLUG2k6Lr-uWItG24c1u6qj-mScVRT0RoO0SIAHqzlG38JcyEffoM9vnsn2UZggPAS3cySZy0284YXgrBa_1aVDkpQxcVNDK3wdeEYKX1TDwYOZsQtbO76ryFs3lhVrLwmkV6O3C_fBEcHufooENfbK3z4wdOz46-UebPuX7jrGgVQnz3RUqbyV7IZQ2v7qONvbrD6U2IlZLq4"
+                alt="Royal Suite"
+              />
+              <div class="room-card-overlay"></div>
+              <div class="room-card-info">
+                <span
+                  class="tag"
+                  style="background: #be8c32; margin-bottom: 0.75rem"
+                  >Premium</span
+                >
+                <h3
+                  style="
+                    font-family: &quot;Noto Serif&quot;, serif;
+                    font-size: 1.75rem;
+                    margin-bottom: 0.35rem;
+                  "
+                >
+                  The Royal Suite
+                </h3>
+                <p
+                  style="
+                    color: rgba(255, 255, 255, 0.78);
+                    margin-bottom: 0.75rem;
+                    font-size: 0.9rem;
+                  "
+                >
+                  Our most prestigious accommodation with panoramic views of
+                  Dharan.
+                </p>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <div
+                    style="
+                      font-family: &quot;Noto Serif&quot;, serif;
+                      font-size: 1.5rem;
+                    "
+                  >
+                    रू 8,500<span
+                      style="
+                        font-size: 0.7rem;
+                        font-family: &quot;Be Vietnam Pro&quot;, sans-serif;
+                        color: rgba(255, 255, 255, 0.6);
+                      "
+                      >/night</span
+                    >
+                  </div>
+                  <div style="display: flex; gap: 0.75rem">
+                    <span
+                      class="material-symbols-outlined"
+                      title="Luxury Bath"
+                      style="color: rgba(255, 255, 255, 0.8)"
+                      >bathtub</span
+                    >
+                    <span
+                      class="material-symbols-outlined"
+                      title="Balcony"
+                      style="color: rgba(255, 255, 255, 0.8)"
+                      >balcony</span
+                    >
+                    <span
+                      class="material-symbols-outlined"
+                      title="Mini Bar"
+                      style="color: rgba(255, 255, 255, 0.8)"
+                      >wine_bar</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Amenities -->
+      <div style="background: #fff; padding: 80px 2rem">
+        <div class="container">
+          <div style="text-align: center; margin-bottom: 3.5rem">
+            <h2
+              style="
+                font-family: &quot;Noto Serif&quot;, serif;
+                font-size: 2.25rem;
+                font-weight: 400;
+                margin-bottom: 0.5rem;
+              "
+            >
+              Uncompromising Standards
+            </h2>
+            <p style="color: #4c4546">Included in all 17 rooms</p>
+          </div>
+          <div class="grid-4">
+            <div class="amenity-icon">
+              <span
+                class="material-symbols-outlined"
+                style="font-size: 2.5rem; color: #be8c32"
+                >restaurant</span
+              >
+              <div
+                style="
+                  font-size: 0.7rem;
+                  letter-spacing: 0.1em;
+                  text-transform: uppercase;
+                  font-weight: 700;
+                "
+              >
+                24/7 Dining
+              </div>
+              <p style="font-size: 0.85rem; color: #4c4546; text-align: center">
+                In-room gourmet service anytime
+              </p>
+            </div>
+            <div class="amenity-icon">
+              <span
+                class="material-symbols-outlined"
+                style="font-size: 2.5rem; color: #be8c32"
+                >wifi</span
+              >
+              <div
+                style="
+                  font-size: 0.7rem;
+                  letter-spacing: 0.1em;
+                  text-transform: uppercase;
+                  font-weight: 700;
+                "
+              >
+                Gigabit Wi-Fi
+              </div>
+              <p style="font-size: 0.85rem; color: #4c4546; text-align: center">
+                Seamless connectivity for work
+              </p>
+            </div>
+            <div class="amenity-icon">
+              <span
+                class="material-symbols-outlined"
+                style="font-size: 2.5rem; color: #be8c32"
+                >security</span
+              >
+              <div
+                style="
+                  font-size: 0.7rem;
+                  letter-spacing: 0.1em;
+                  text-transform: uppercase;
+                  font-weight: 700;
+                "
+              >
+                Secure Stay
+              </div>
+              <p style="font-size: 0.85rem; color: #4c4546; text-align: center">
+                Electronic safes & 24hr security
+              </p>
+            </div>
+            <div class="amenity-icon">
+              <span
+                class="material-symbols-outlined"
+                style="font-size: 2.5rem; color: #be8c32"
+                >ac_unit</span
+              >
+              <div
+                style="
+                  font-size: 0.7rem;
+                  letter-spacing: 0.1em;
+                  text-transform: uppercase;
+                  font-weight: 700;
+                "
+              >
+                Climate Control
+              </div>
+              <p style="font-size: 0.85rem; color: #4c4546; text-align: center">
+                Individual A/C in every room
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Price Estimator -->
+      <div class="section" style="background: #f9f9f9">
+        <div class="container">
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 5rem;
+              align-items: start;
+            "
+          >
+            <div>
+              <h2
+                style="
+                  font-family: &quot;Noto Serif&quot;, serif;
+                  font-size: 2.25rem;
+                  font-weight: 400;
+                  margin-bottom: 1rem;
+                "
+              >
+                Plan Your Stay
+              </h2>
+              <div class="gold-line"></div>
+              <p style="color: #4c4546; line-height: 1.7; margin-bottom: 2rem">
+                Use our estimator to preview your stay costs. All rates are in
+                Nepali Rupee and include taxes and service fees.
+              </p>
+              <div style="display: flex; flex-direction: column; gap: 1.25rem">
+                <div style="display: flex; gap: 1rem; align-items: flex-start">
+                  <span
+                    style="
+                      color: #be8c32;
+                      font-weight: 700;
+                      font-size: 1.1rem;
+                      flex-shrink: 0;
+                    "
+                    >01</span
+                  >
+                  <div>
+                    <h4
+                      style="
+                        font-size: 0.8rem;
+                        letter-spacing: 0.08em;
+                        text-transform: uppercase;
+                        font-weight: 700;
+                        margin-bottom: 0.2rem;
+                      "
+                    >
+                      Select Room Type
+                    </h4>
+                    <p style="color: #4c4546; font-size: 0.9rem">
+                      Choose the space that fits your journey.
+                    </p>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 1rem; align-items: flex-start">
+                  <span
+                    style="
+                      color: #be8c32;
+                      font-weight: 700;
+                      font-size: 1.1rem;
+                      flex-shrink: 0;
+                    "
+                    >02</span
+                  >
+                  <div>
+                    <h4
+                      style="
+                        font-size: 0.8rem;
+                        letter-spacing: 0.08em;
+                        text-transform: uppercase;
+                        font-weight: 700;
+                        margin-bottom: 0.2rem;
+                      "
+                    >
+                      Define Duration
+                    </h4>
+                    <p style="color: #4c4546; font-size: 0.9rem">
+                      Select number of nights.
+                    </p>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 1rem; align-items: flex-start">
+                  <span
+                    style="
+                      color: #be8c32;
+                      font-weight: 700;
+                      font-size: 1.1rem;
+                      flex-shrink: 0;
+                    "
+                    >03</span
+                  >
+                  <div>
+                    <h4
+                      style="
+                        font-size: 0.8rem;
+                        letter-spacing: 0.08em;
+                        text-transform: uppercase;
+                        font-weight: 700;
+                        margin-bottom: 0.2rem;
+                      "
+                    >
+                      Get Your Quote
+                    </h4>
+                    <p style="color: #4c4546; font-size: 0.9rem">
+                      Transparent estimate, no hidden fees.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              style="
+                background: #fff;
+                padding: 2.5rem;
+                border: 1px solid #e2e2e2;
+              "
+            >
+              <div class="form-field" style="margin-bottom: 1.5rem">
+                <label class="form-label">Room Category</label>
+                <select
+                  class="form-input"
+                  id="est-room"
+                  onchange="calcEstimate()"
+                >
+                  <option value="4500">
+                    Deluxe King Room — रू 4,500/night
+                  </option>
+                  <option value="3800">
+                    Luxury Twin Room — रू 3,800/night
+                  </option>
+                  <option value="3200">Boutique Studio — रू 3,200/night</option>
+                  <option value="8500">The Royal Suite — रू 8,500/night</option>
+                </select>
+              </div>
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: 1fr 1fr;
+                  gap: 1.5rem;
+                  margin-bottom: 1.5rem;
+                "
+              >
+                <div class="form-field">
+                  <label class="form-label">Nights</label>
+                  <input
+                    class="form-input"
+                    type="number"
+                    id="est-nights"
+                    value="1"
+                    min="1"
+                    onchange="calcEstimate()"
+                  />
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Guests</label>
+                  <select class="form-input" id="est-guests">
+                    <option>1 Adult</option>
+                    <option>2 Adults</option>
+                    <option>2 Adults, 1 Child</option>
+                  </select>
+                </div>
+              </div>
+              <div
+                style="
+                  border-top: 1px solid #e2e2e2;
+                  padding-top: 1.5rem;
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <div>
+                  <div
+                    class="label"
+                    style="color: #535353; margin-bottom: 0.25rem"
+                  >
+                    Estimated Total
+                  </div>
+                  <div class="price-display" id="est-total">रू 4,500</div>
+                  <p
+                    style="
+                      font-size: 0.75rem;
+                      color: #4c4546;
+                      margin-top: 0.25rem;
+                    "
+                  >
+                    *Inclusive of taxes and service fees
+                  </p>
+                </div>
+                <button
+                  class="btn-primary"
+                  onclick="showPage('booking')"
+                  style="padding: 1rem 1.5rem"
+                >
+                  Book Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="footer-rooms"></div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!--  PAGE: BOOKING -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page" id="page-booking">
+      <!-- Hero -->
+      <div class="hero" style="height: 320px">
+        <img
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhryaKZULrfOK4hH5fp02Vhdp_X27mB-LFluswblIFTdlMKwZ5bpXqxfjszkrRbptuuFX3sewJRR1NOIkrISYDB9KRBqZ4aljKKu469Bl54TV_q6WrAHz64oSGIV78zabcN7N_e4_QG6L37Pim0vjAYedxzEW3X9gxdf-EmV4jFilxHbZMQf1gimopPm9Y3bBaMlOJPUetqQ8ZOQaJeqOJdRhuSJX7eeAHC-qS_VLguiS4Jpw3zghesTUMFSxAvHo1seUzIgxaJng"
+          alt="Booking hero"
+        />
+        <div class="hero-overlay"></div>
+        <div
+          class="hero-content"
+          style="text-align: center; width: 100%; padding: 0 2rem"
+        >
+          <h1
+            style="
+              font-family: &quot;Noto Serif&quot;, serif;
+              font-size: clamp(2rem, 4vw, 3.5rem);
+              font-weight: 400;
+              margin-bottom: 0.5rem;
+            "
+          >
+            Reservations
+          </h1>
+          <p style="color: rgba(255, 255, 255, 0.85); font-size: 1rem">
+            Secure your sanctuary at Hotel The Ratna Inn, Dharan
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div
+          class="container"
+          style="display: grid; grid-template-columns: 7fr 5fr; gap: 4rem"
+        >
+          <!-- Left: Form -->
+          <div>
+            <h2
+              style="
+                font-family: &quot;Noto Serif&quot;, serif;
+                font-size: 2rem;
+                font-weight: 400;
+                margin-bottom: 0.5rem;
+              "
+            >
+              Check Availability
+            </h2>
+            <div class="gold-line"></div>
+            <p style="color: #4c4546; margin-bottom: 2.5rem; line-height: 1.6">
+              Our reservation team will confirm your booking within 24 hours and
+              send a confirmation to your email.
+            </p>
+
+            <!-- Step indicator -->
+            <div
+              style="
+                display: flex;
+                gap: 0;
+                margin-bottom: 2.5rem;
+                border-bottom: 2px solid #e2e2e2;
+              "
+            >
+              <div
+                id="step-tab-1"
+                onclick="setStep(1)"
+                style="
+                  padding: 0.75rem 1.5rem;
+                  font-size: 0.72rem;
+                  letter-spacing: 0.08em;
+                  text-transform: uppercase;
+                  font-weight: 700;
+                  cursor: pointer;
+                  border-bottom: 2px solid #000;
+                  margin-bottom: -2px;
+                "
+              >
+                1. Your Details
+              </div>
+              <div
+                id="step-tab-2"
+                onclick="setStep(2)"
+                style="
+                  padding: 0.75rem 1.5rem;
+                  font-size: 0.72rem;
+                  letter-spacing: 0.08em;
+                  text-transform: uppercase;
+                  font-weight: 700;
+                  cursor: pointer;
+                  border-bottom: 2px solid transparent;
+                  margin-bottom: -2px;
+                  color: #535353;
+                "
+              >
+                2. Stay Details
+              </div>
+              <div
+                id="step-tab-3"
+                onclick="setStep(3)"
+                style="
+                  padding: 0.75rem 1.5rem;
+                  font-size: 0.72rem;
+                  letter-spacing: 0.08em;
+                  text-transform: uppercase;
+                  font-weight: 700;
+                  cursor: pointer;
+                  border-bottom: 2px solid transparent;
+                  margin-bottom: -2px;
+                  color: #535353;
+                "
+              >
+                3. Payment
+              </div>
+            </div>
+
+            <!-- Step 1: Personal Info -->
+            <div id="booking-step-1">
+              <div class="grid-2" style="margin-bottom: 2rem">
+                <div class="form-field">
+                  <label class="form-label">Full Name *</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="b-name"
+                    placeholder="Ram Bahadur Thapa"
+                  />
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Email Address *</label>
+                  <input
+                    class="form-input"
+                    type="email"
+                    id="b-email"
+                    placeholder="ram@example.com"
+                  />
+                </div>
+              </div>
+              <div class="grid-2" style="margin-bottom: 2rem">
+                <div class="form-field">
+                  <label class="form-label">Phone Number *</label>
+                  <input
+                    class="form-input"
+                    type="tel"
+                    id="b-phone"
+                    placeholder="+977 9800000000"
+                  />
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Nationality</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="b-nationality"
+                    placeholder="Nepali"
+                  />
+                </div>
+              </div>
+              <div class="grid-2" style="margin-bottom: 2.5rem">
+                <div class="form-field">
+                  <label class="form-label">ID Type</label>
+                  <select class="form-input" id="b-idtype">
+                    <option>Citizenship Card</option>
+                    <option>Passport</option>
+                    <option>Driving License</option>
+                    <option>Voter ID</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label class="form-label">ID Number</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="b-idnum"
+                    placeholder="ID Number"
+                  />
+                </div>
+              </div>
+              <button
+                class="btn-primary"
+                onclick="setStep(2)"
+                style="padding: 1rem 2.5rem"
+              >
+                Continue →
+              </button>
+            </div>
+
+            <!-- Step 2: Stay Details -->
+            <div id="booking-step-2" style="display: none">
+              <div class="grid-3" style="margin-bottom: 2rem">
+                <div class="form-field">
+                  <label class="form-label">Check-In *</label>
+                  <input
+                    class="form-input"
+                    type="date"
+                    id="b-checkin"
+                    onchange="updateBookingSummary()"
+                  />
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Check-Out *</label>
+                  <input
+                    class="form-input"
+                    type="date"
+                    id="b-checkout"
+                    onchange="updateBookingSummary()"
+                  />
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Room Type *</label>
+                  <select
+                    class="form-input"
+                    id="b-roomtype"
+                    onchange="updateBookingSummary()"
+                  >
+                    <option value="4500">Deluxe King — रू 4,500</option>
+                    <option value="3800">Luxury Twin — रू 3,800</option>
+                    <option value="3200">Boutique Studio — रू 3,200</option>
+                    <option value="8500">Royal Suite — रू 8,500</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-2" style="margin-bottom: 2rem">
+                <div class="form-field">
+                  <label class="form-label">Adults</label>
+                  <input
+                    class="form-input"
+                    type="number"
+                    id="b-adults"
+                    value="1"
+                    min="1"
+                    max="4"
+                  />
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Children</label>
+                  <input
+                    class="form-input"
+                    type="number"
+                    id="b-children"
+                    value="0"
+                    min="0"
+                    max="3"
+                  />
+                </div>
+              </div>
+              <div class="form-field" style="margin-bottom: 2.5rem">
+                <label class="form-label">Special Requests</label>
+                <textarea
+                  class="form-input"
+                  id="b-requests"
+                  rows="3"
+                  placeholder="Dietary needs, late arrival, extra pillows, etc."
+                  style="resize: none"
+                ></textarea>
+              </div>
+              <div style="display: flex; gap: 1rem">
+                <button class="btn-outline" onclick="setStep(1)">← Back</button>
+                <button
+                  class="btn-primary"
+                  onclick="setStep(3)"
+                  style="padding: 1rem 2.5rem"
+                >
+                  Continue →
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Payment -->
+            <div id="booking-step-3" style="display: none">
+              <h3
+                style="
+                  font-family: &quot;Noto Serif&quot;, serif;
+                  font-size: 1.4rem;
+                  margin-bottom: 0.5rem;
+                  font-weight: 400;
+                "
+              >
+                Select Payment Method
+              </h3>
+              <p
+                style="color: #4c4546; font-size: 0.9rem; margin-bottom: 1.5rem"
+              >
+                All payments are processed in Nepali Rupee (रू / NPR)
+              </p>
+
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 0.75rem;
+                  margin-bottom: 2rem;
+                "
+              >
+                <div
+                  class="payment-option selected"
+                  id="pay-fonepay"
+                  onclick="selectPayment('fonepay')"
+                >
+                  <div class="check" id="check-fonepay">
+                    <div
+                      style="
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 50%;
+                        background: #fff;
+                      "
+                    ></div>
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 1rem;
+                      flex: 1;
+                    "
+                  >
+                    <span
+                      class="material-symbols-outlined"
+                      style="color: #be8c32; font-size: 1.75rem"
+                      >smartphone</span
+                    >
+                    <div>
+                      <div style="font-weight: 700; font-size: 0.9rem">
+                        FonePay
+                      </div>
+                      <div style="font-size: 0.8rem; color: #535353">
+                        Scan QR code to pay via any Nepali bank app
+                      </div>
+                    </div>
+                    <div
+                      style="
+                        margin-left: auto;
+                        background: #be8c32;
+                        color: #fff;
+                        font-size: 0.65rem;
+                        padding: 0.2rem 0.6rem;
+                        font-weight: 700;
+                        letter-spacing: 0.08em;
+                        text-transform: uppercase;
+                      "
+                    >
+                      Recommended
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="payment-option"
+                  id="pay-cash"
+                  onclick="selectPayment('cash')"
+                >
+                  <div class="check" id="check-cash"></div>
+                  <div style="display: flex; align-items: center; gap: 1rem">
+                    <span
+                      class="material-symbols-outlined"
+                      style="color: #535353; font-size: 1.75rem"
+                      >payments</span
+                    >
+                    <div>
+                      <div style="font-weight: 700; font-size: 0.9rem">
+                        Cash on Arrival
+                      </div>
+                      <div style="font-size: 0.8rem; color: #535353">
+                        Pay in Nepali Rupee at check-in
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FonePay QR Placeholder -->
+              <div
+                id="fonepay-section"
+                style="
+                  background: #fffbf0;
+                  border: 1px solid #be8c32;
+                  padding: 1.5rem;
+                  margin-bottom: 2rem;
+                "
+              >
+                <p
+                  style="
+                    font-size: 0.8rem;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 0.08em;
+                    margin-bottom: 1rem;
+                  "
+                >
+                  FonePay QR Code
+                </p>
+                <div style="display: flex; gap: 1.5rem; align-items: center">
+                  <div
+                    style="
+                      width: 110px;
+                      height: 110px;
+                      background: #f0f0f0;
+                      border: 1px dashed #cfc4c5;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      flex-shrink: 0;
+                    "
+                  >
+                    <span
+                      class="material-symbols-outlined"
+                      style="font-size: 3rem; color: #cfc4c5"
+                      >qr_code_2</span
+                    >
+                  </div>
+                  <div>
+                    <p
+                      style="
+                        font-size: 0.85rem;
+                        color: #4c4546;
+                        line-height: 1.6;
+                        margin-bottom: 0.75rem;
+                      "
+                    >
+                      Open your bank's mobile app → Scan QR → Enter amount →
+                      Confirm payment.
+                    </p>
+                    <p style="font-size: 0.75rem; color: #535353">
+                      A unique QR will be sent to your email after you submit.
+                      Upload screenshot after payment for verification.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 1rem">
+                <button class="btn-outline" onclick="setStep(2)">← Back</button>
+                <button
+                  class="btn-primary"
+                  onclick="submitBooking()"
+                  style="padding: 1rem 2.5rem"
+                >
+                  Confirm Reservation
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Summary + Map -->
+          <div style="display: flex; flex-direction: column; gap: 2rem">
+            <!-- Booking Summary -->
+            <div
+              style="background: #fff; border: 1px solid #e2e2e2; padding: 2rem"
+            >
+              <h3
+                style="
+                  font-family: &quot;Noto Serif&quot;, serif;
+                  font-size: 1.25rem;
+                  margin-bottom: 1.25rem;
+                  font-weight: 400;
+                "
+              >
+                Booking Summary
+              </h3>
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 0.75rem;
+                  padding-bottom: 1.25rem;
+                  border-bottom: 1px solid #e2e2e2;
+                  margin-bottom: 1.25rem;
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 0.875rem;
+                  "
+                >
+                  <span style="color: #535353">Room</span>
+                  <span id="sum-room">Deluxe King</span>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 0.875rem;
+                  "
+                >
+                  <span style="color: #535353">Check-In</span>
+                  <span id="sum-checkin">—</span>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 0.875rem;
+                  "
+                >
+                  <span style="color: #535353">Check-Out</span>
+                  <span id="sum-checkout">—</span>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 0.875rem;
+                  "
+                >
+                  <span style="color: #535353">Nights</span>
+                  <span id="sum-nights">—</span>
+                </div>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <span class="label" style="color: #535353"
+                  >Estimated Total</span
+                >
+                <div
+                  style="
+                    font-family: &quot;Noto Serif&quot;, serif;
+                    font-size: 1.5rem;
+                  "
+                  id="sum-total"
+                >
+                  रू 4,500
+                </div>
+              </div>
+              <p style="font-size: 0.72rem; color: #535353; margin-top: 0.5rem">
+                *Final amount confirmed at check-in
+              </p>
+            </div>
+
+            <!-- Contact & Map -->
+            <div
+              style="background: #fff; border: 1px solid #e2e2e2; padding: 2rem"
+            >
+              <h3
+                style="
+                  font-family: &quot;Noto Serif&quot;, serif;
+                  font-size: 1.25rem;
+                  margin-bottom: 1.25rem;
+                  font-weight: 400;
+                "
+              >
+                Location
+              </h3>
+              <div style="margin-bottom: 1.25rem; overflow: hidden">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3564.084478644558!2d87.28038457631313!3d26.808994376709852!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ef419860768765%3A0xffd43ba8b1a748b7!2sHotel%20The%20Ratna%20Inn!5e0!3m2!1sen!2snp!4v1714000000000!5m2!1sen!2snp"
+                  width="100%"
+                  height="200"
+                  style="border: 0"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 1rem">
+                <div
+                  style="display: flex; gap: 0.75rem; align-items: flex-start"
+                >
+                  <span
+                    class="material-symbols-outlined"
+                    style="
+                      color: #be8c32;
+                      font-size: 1.25rem;
+                      margin-top: 2px;
+                      flex-shrink: 0;
+                    "
+                    >location_on</span
+                  >
+                  <div>
+                    <div
+                      class="label"
+                      style="
+                        font-size: 0.65rem;
+                        color: #535353;
+                        margin-bottom: 0.2rem;
+                      "
+                    >
+                      Address
+                    </div>
+                    <p style="font-size: 0.875rem">
+                      Binayak Path, Dharan 56700, Nepal
+                    </p>
+                  </div>
+                </div>
+                <div
+                  style="display: flex; gap: 0.75rem; align-items: flex-start"
+                >
+                  <span
+                    class="material-symbols-outlined"
+                    style="
+                      color: #be8c32;
+                      font-size: 1.25rem;
+                      margin-top: 2px;
+                      flex-shrink: 0;
+                    "
+                    >call</span
+                  >
+                  <div>
+                    <div
+                      class="label"
+                      style="
+                        font-size: 0.65rem;
+                        color: #535353;
+                        margin-bottom: 0.2rem;
+                      "
+                    >
+                      Phone
+                    </div>
+                    <p style="font-size: 0.875rem">025-528397</p>
+                  </div>
+                </div>
+                <div
+                  style="display: flex; gap: 0.75rem; align-items: flex-start"
+                >
+                  <span
+                    class="material-symbols-outlined"
+                    style="
+                      color: #be8c32;
+                      font-size: 1.25rem;
+                      margin-top: 2px;
+                      flex-shrink: 0;
+                    "
+                    >mail</span
+                  >
+                  <div>
+                    <div
+                      class="label"
+                      style="
+                        font-size: 0.65rem;
+                        color: #535353;
+                        margin-bottom: 0.2rem;
+                      "
+                    >
+                      Email
+                    </div>
+                    <p style="font-size: 0.875rem">stay@theratnainn.com.np</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Amenities Quick -->
+            <div class="grid-2">
+              <div
+                style="
+                  background: #fff;
+                  border: 1px solid #e2e2e2;
+                  padding: 1.25rem;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 0.5rem;
+                  align-items: flex-start;
+                "
+              >
+                <span class="material-symbols-outlined" style="color: #be8c32"
+                  >wifi</span
+                >
+                <span class="label" style="font-size: 0.65rem">Free Wi-Fi</span>
+              </div>
+              <div
+                style="
+                  background: #fff;
+                  border: 1px solid #e2e2e2;
+                  padding: 1.25rem;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 0.5rem;
+                  align-items: flex-start;
+                "
+              >
+                <span class="material-symbols-outlined" style="color: #be8c32"
+                  >ac_unit</span
+                >
+                <span class="label" style="font-size: 0.65rem"
+                  >Air-Conditioned</span
+                >
+              </div>
+              <div
+                style="
+                  background: #fff;
+                  border: 1px solid #e2e2e2;
+                  padding: 1.25rem;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 0.5rem;
+                  align-items: flex-start;
+                "
+              >
+                <span class="material-symbols-outlined" style="color: #be8c32"
+                  >restaurant</span
+                >
+                <span class="label" style="font-size: 0.65rem"
+                  >In-Room Dining</span
+                >
+              </div>
+              <div
+                style="
+                  background: #fff;
+                  border: 1px solid #e2e2e2;
+                  padding: 1.25rem;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 0.5rem;
+                  align-items: flex-start;
+                "
+              >
+                <span class="material-symbols-outlined" style="color: #be8c32"
+                  >local_parking</span
+                >
+                <span class="label" style="font-size: 0.65rem"
+                  >Free Parking</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="footer-booking"></div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!--  PAGE: DINING -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page" id="page-dining">
+      <div class="hero" style="height: 560px">
+        <img
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoAE_cO4aAHxQbUxNMGp1CvQzcv1FQq8AQeqkfYzs3jnSlGla9X8Xh-t4rfCHW6DW-sbIOWUIu7yN1fjxLD2UkLbAarLMIYGBtD5IpToMNIgmxFjEa1Uf7CaTFF5e4HU_wSsbK_xr6_9VweUuIrJ3v7tbCnT2BzHn-VrSz3phbe7qaOr0mxuXWT_alzRnftrgkfu-wVdlZsz5eo6qB-FTIlxMn6O5KrG9--A0s9DftU0XwDMavfySOvQ49b8BsyOWM6Plbupv3iAI"
+          alt="Restaurant"
+        />
+        <div class="hero-overlay"></div>
+        <div
+          class="hero-content"
+          style="text-align: center; width: 100%; padding: 0 2rem"
+        >
+          <span
+            class="label"
+            style="
+              color: #be8c32;
+              letter-spacing: 0.2em;
+              display: block;
+              margin-bottom: 0.75rem;
+            "
+            >The Ratna Kitchen</span
+          >
+          <h1
+            style="
+              font-family: &quot;Noto Serif&quot;, serif;
+              font-size: clamp(2.5rem, 5vw, 4rem);
+              font-weight: 400;
+              margin-bottom: 0.75rem;
+            "
+          >
+            Culinary Excellence
+          </h1>
+          <p
+            style="
+              font-size: 1.05rem;
+              color: rgba(255, 255, 255, 0.85);
+              max-width: 500px;
+              margin: 0 auto;
+            "
+          >
+            Authentic Nepali flavors and international cuisine crafted with the
+            finest local ingredients.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div
+          class="container"
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+          "
+        >
+          <div>
+            <span
+              class="label"
+              style="color: #be8c32; display: block; margin-bottom: 0.75rem"
+              >Our Restaurant</span
+            >
+            <h2
+              style="
+                font-family: &quot;Noto Serif&quot;, serif;
+                font-size: 2.25rem;
+                font-weight: 400;
+                margin-bottom: 1rem;
+              "
+            >
+              Refined Atmosphere,<br />Authentic Tastes
+            </h2>
+            <div class="gold-line"></div>
+            <p style="color: #4c4546; line-height: 1.7; margin-bottom: 1.5rem">
+              Step into The Ratna Kitchen and experience an atmosphere of
+              understated elegance. We celebrate the rich culinary heritage of
+              Nepal while offering a curated selection of international dishes.
+            </p>
+            <p style="color: #4c4546; line-height: 1.7; margin-bottom: 2rem">
+              Open for breakfast, lunch, and dinner. In-room dining available
+              around the clock.
+            </p>
+            <div
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem"
+            >
+              <div style="border-left: 3px solid #be8c32; padding-left: 1rem">
+                <div
+                  style="
+                    font-weight: 700;
+                    font-size: 0.85rem;
+                    margin-bottom: 0.2rem;
+                  "
+                >
+                  Breakfast
+                </div>
+                <div style="font-size: 0.8rem; color: #535353">
+                  6:30 AM – 10:00 AM
+                </div>
+              </div>
+              <div style="border-left: 3px solid #be8c32; padding-left: 1rem">
+                <div
+                  style="
+                    font-weight: 700;
+                    font-size: 0.85rem;
+                    margin-bottom: 0.2rem;
+                  "
+                >
+                  Lunch
+                </div>
+                <div style="font-size: 0.8rem; color: #535353">
+                  12:00 PM – 3:00 PM
+                </div>
+              </div>
+              <div style="border-left: 3px solid #be8c32; padding-left: 1rem">
+                <div
+                  style="
+                    font-weight: 700;
+                    font-size: 0.85rem;
+                    margin-bottom: 0.2rem;
+                  "
+                >
+                  Dinner
+                </div>
+                <div style="font-size: 0.8rem; color: #535353">
+                  6:00 PM – 10:00 PM
+                </div>
+              </div>
+              <div style="border-left: 3px solid #be8c32; padding-left: 1rem">
+                <div
+                  style="
+                    font-weight: 700;
+                    font-size: 0.85rem;
+                    margin-bottom: 0.2rem;
+                  "
+                >
+                  Room Dining
+                </div>
+                <div style="font-size: 0.8rem; color: #535353">24 Hours</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <img
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXO0ipITzHKio37pUdlyIcZm4bwJuHMX4vHd87mI0msccOT6Xg89IlcuLMBJfLEKNT4X-09wDQ4EySwSLLluuSgesQp3VlhzFVr0dCMK96pYR881jl-SctE8DzOUSnx4MpYFCKumJAazZctv6VhgSIOqjYanrngBFIlWyOVBoMyz1yBo1RHA4zt7t4OSXJq88duB7wspdEnjfLWHRMAop_yjgtgcg5_jXM5SSYIMvI64EyNJxYnnJbD9_1JojwEwPZz4YY_RoJCqY"
+              alt="Chef"
+              style="width: 100%; height: 420px; object-fit: cover"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Catering Section -->
+      <div style="background: #f0ece6; padding: 80px 2rem">
+        <div class="container">
+          <h2
+            style="
+              font-family: &quot;Noto Serif&quot;, serif;
+              font-size: 2.25rem;
+              font-weight: 400;
+              margin-bottom: 0.5rem;
+              text-align: center;
+            "
+          >
+            Outside Catering Services
+          </h2>
+          <p style="color: #4c4546; text-align: center; margin-bottom: 3rem">
+            We bring The Ratna Kitchen experience to your event
+          </p>
+          <div class="grid-3">
+            <div class="room-card" style="height: 300px">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqUX7C6xHNYds7P_1hD5j8Twj8UuCaQS44_sBY-0Hrjee7w1uo2rfYSF00u9nBEpypfw7rk5pjGQhlG7kKRTiehWxCQATii0gGlL9GqVp1zdRjVmbok2cJfeeotUIAEQbQ6aivK-g4__frJMbY0O_hzgBqy6A1lZzf-UXy-a0ovNaYcsnWHrUgxcWuANfY_KM9xkCmHdupHuo99aKm9nT3mWKuFiBUAYal0MwVF-6DzCy0DEiIaQyZwvimiVmgL8CHOEU93AL4ydw"
+                alt="Corporate"
+              />
+              <div class="room-card-overlay"></div>
+              <div class="room-card-info">
+                <h3
+                  style="
+                    font-family: &quot;Noto Serif&quot;, serif;
+                    font-size: 1.35rem;
+                  "
+                >
+                  Corporate Galas
+                </h3>
+              </div>
+            </div>
+            <div class="room-card" style="height: 300px">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5UlfDVPeFhb-oryKh5SmPux8wcy1OaaEMkXa0Iqo0wgkwd1st4tNgyl88STKhfKVhG9nG4ePC7a7ZZn2cdNuvvbLl4zOLnaFcci_IkSLoPTc9M-8M5rOQWAEoN-5JGbyl99CHkeVwl6skpBmb-Btsxy8fsf0SfdznkROb-sQMTZfweyR49FQkz1v-r6SPHN9GmOHvk3AT2oTumpzY1moMd5JYBO0UU-6fG3gl5oTYMRnng0uvr_M75uRJwKDgatpAZD6TRM-1zZ4"
+                alt="Private"
+              />
+              <div class="room-card-overlay"></div>
+              <div class="room-card-info">
+                <h3
+                  style="
+                    font-family: &quot;Noto Serif&quot;, serif;
+                    font-size: 1.35rem;
+                  "
+                >
+                  Private Soirées
+                </h3>
+              </div>
+            </div>
+            <div class="room-card" style="height: 300px">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIuIoYUvdXSvKnA5O2PyqZcD-xMgAE0zKyeSDHJ3Wv-xafwKe8q5uMgDhmfxedy_ltq-RlJ3kGuzgZeRQO7kqwvoNEGD-zimHLYdLfwNhVpB3ugjwwsnIJvsnoqom2QoC4Y_FWgvjfkQMfiKIr1typtEV7QZIaWvgiHDcQu6z6VwE79FxxNCs2KNJcKXo-rVBykMsLnzPSINWEZS4kUispMGdpFrbzDhKqvDs-iXeiLA9wlwTCEVpGQNeBL7BDFwKAXkgEgtE7oB4"
+                alt="Weddings"
+              />
+              <div class="room-card-overlay"></div>
+              <div class="room-card-info">
+                <h3
+                  style="
+                    font-family: &quot;Noto Serif&quot;, serif;
+                    font-size: 1.35rem;
+                  "
+                >
+                  Weddings
+                </h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catering Enquiry -->
+      <div style="background: #000; padding: 80px 2rem; text-align: center">
+        <h2
+          style="
+            font-family: &quot;Noto Serif&quot;, serif;
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 0.75rem;
+          "
+        >
+          Plan Your Event
+        </h2>
+        <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 2rem">
+          Contact us to discuss custom menus and catering packages
+        </p>
+        <a
+          href="tel:025528397"
+          style="
+            display: inline-block;
+            background: #be8c32;
+            color: #fff;
+            padding: 1rem 2.5rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 700;
+            text-decoration: none;
+          "
+          >Call 025-528397</a
+        >
+      </div>
+
+      <div id="footer-dining"></div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!--  PAGE: SEMINAR -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page" id="page-seminar">
+      <div class="hero" style="height: 560px">
+        <img
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl1gpYQP5OW98Ijuba7EBuU0F0Lt9xGO0dbo84uaLJPZTX3K0J4Eo-4rDJZB8_ZauJ-VXeCqzIdnlpFsbhj6qycULC_DdtFBamRN05aW42mF273fb40bptjcLAgLmvs5vRQCDeRJfPobaQbZf7EGJ_aQwbdX8TycD2vZEKNf7g9GZjZRd3DDgOFm3uvspK3taOqlyHMTkcFqzCk_NAyfF7GuSHy3VIjMV3e8sXlMG4x6BNCXqmZktFseVd3g_Y37KFDJXYsAUvkTk"
+          alt="Seminar Hall"
+        />
+        <div class="hero-overlay"></div>
+        <div
+          class="hero-content"
+          style="text-align: center; width: 100%; padding: 0 2rem"
+        >
+          <span
+            class="label"
+            style="
+              color: #be8c32;
+              letter-spacing: 0.2em;
+              display: block;
+              margin-bottom: 0.75rem;
+            "
+            >Conferences &amp; Events</span
+          >
+          <h1
+            style="
+              font-family: &quot;Noto Serif&quot;, serif;
+              font-size: clamp(2.5rem, 5vw, 4rem);
+              font-weight: 400;
+              margin-bottom: 0.75rem;
+            "
+          >
+            Event Venues
+          </h1>
+          <p style="font-size: 1.05rem; color: rgba(255, 255, 255, 0.85)">
+            State-of-the-art facilities for up to 200 guests in the heart of
+            Dharan
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <div class="grid-3" style="margin-bottom: 4rem">
+            <div class="room-card" style="height: 300px">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDk_LP_0O-NvtNJ0rNRpSgFG1tfgCFywKYqyYBW-ZkbQhjd9xW1iZaDm3p99J7Gm_k_KsqmE3jIjwdugNoRVaqsaMfSwid16HwVCQ0623X1IZ6PvUygpETBPmecSii-MokCbl_QD9VN0tc2AxWfN0CK3MLjTk0i1rZdo2g7cSRfHskWPGW-lU1zup5_OpUqWPtpLNPXehabJgu9R0aaWFQ2FsLSFhOzF8zPsiiZHs3BEcF4wDL9hov4d7OKV1qhxQWspiwqcC3oylc"
+                alt="Weddings"
+              />
+              <div class="room-card-overlay"></div>
+              <div class="room-card-info">
+                <h3
+                  style="
+                    font-family: &quot;Noto Serif&quot;, serif;
+                    font-size: 1.4rem;
+                  "
+                >
+                  Weddings
+                </h3>
+                <p style="color: rgba(255, 255, 255, 0.75); font-size: 0.82rem">
+                  Celebrations up to 200 guests
+                </p>
+              </div>
+            </div>
+            <div class="room-card" style="height: 300px">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXUs1NzVRW9F32K320mIax5I5JLqEu_o4CShwkioAfQZmlgZvOly8UQzT7NE7CKHcKmNQvNKYRY34lW1jpQ0BjCUaMYH-HK0SQ-XKA4-85-topYEhzOUaxZ-NIkmdRtE9pOx7bZbLpqZT-1OEVDXrQzEUGmU5LHbSNaaiPk-9Z1cb5-EDxH4Dt3Io86_jwc45jKFt2Wt8qcE_yP6B6PkQoRSkr2LFj_Wroe0EmuaOZWtKYyks3JJQhegg1rAqovuxsaBIlNXk5UNU"
+                alt="Corporate"
+              />
+              <div class="room-card-overlay"></div>
+              <div class="room-card-info">
+                <h3
+                  style="
+                    font-family: &quot;Noto Serif&quot;, serif;
+                    font-size: 1.4rem;
+                  "
+                >
+                  Corporate Meetings
+                </h3>
+                <p style="color: rgba(255, 255, 255, 0.75); font-size: 0.82rem">
+                  High-speed AV &amp; connectivity
+                </p>
+              </div>
+            </div>
+            <div class="room-card" style="height: 300px">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqq_ZmVJmtKTtkBFKJiQBWemXjztidCOjvgX1kz_-N7h-KskZlxo5H8nnLYdQkrrp3hXDFeq0AIhB-7Xm1-3vVpo7Io0BTg60fhR6V0MGbqjEs690JG9is626KPW6_SiGrtiKAWRIM_6ru8F_pxUU-ZPKUaYBtPeSxvluH8JdGNajvRIZJ-Y7LAK614ZbZtH7hC9SSXgr085Pjqgj6x9D8WswVorFRYnom3qcy6fd2aGe7bHmP0vvc6NDntPFLk8ytqz2p5nZLr3g"
+                alt="Social"
+              />
+              <div class="room-card-overlay"></div>
+              <div class="room-card-info">
+                <h3
+                  style="
+                    font-family: &quot;Noto Serif&quot;, serif;
+                    font-size: 1.4rem;
+                  "
+                >
+                  Social Events
+                </h3>
+                <p style="color: rgba(255, 255, 255, 0.75); font-size: 0.82rem">
+                  Mixers &amp; private gatherings
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Services -->
+          <div style="text-align: center; margin-bottom: 2.5rem">
+            <h2
+              style="
+                font-family: &quot;Noto Serif&quot;, serif;
+                font-size: 2rem;
+                font-weight: 400;
+                margin-bottom: 0.5rem;
+              "
+            >
+              Comprehensive Services
+            </h2>
+            <p style="color: #4c4546">
+              Everything you need for a flawless event
+            </p>
+          </div>
+          <div class="grid-3">
+            <div class="value-card">
+              <span
+                class="material-symbols-outlined"
+                style="
+                  font-size: 2rem;
+                  color: #be8c32;
+                  margin-bottom: 1rem;
+                  display: block;
+                "
+                >restaurant</span
+              >
+              <h4 class="label" style="margin-bottom: 0.5rem">Catering</h4>
+              <p style="font-size: 0.875rem; color: #4c4546; line-height: 1.6">
+                Full menu from Nepali daal-bhaat to international cuisine for
+                your guests.
+              </p>
+            </div>
+            <div class="value-card">
+              <span
+                class="material-symbols-outlined"
+                style="
+                  font-size: 2rem;
+                  color: #be8c32;
+                  margin-bottom: 1rem;
+                  display: block;
+                "
+                >tv</span
+              >
+              <h4 class="label" style="margin-bottom: 0.5rem">AV &amp; Tech</h4>
+              <p style="font-size: 0.875rem; color: #4c4546; line-height: 1.6">
+                Projectors, microphones, PA system, high-speed fibre internet
+                included.
+              </p>
+            </div>
+            <div class="value-card">
+              <span
+                class="material-symbols-outlined"
+                style="
+                  font-size: 2rem;
+                  color: #be8c32;
+                  margin-bottom: 1rem;
+                  display: block;
+                "
+                >celebration</span
+              >
+              <h4 class="label" style="margin-bottom: 0.5rem">Décor</h4>
+              <p style="font-size: 0.875rem; color: #4c4546; line-height: 1.6">
+                Customizable layouts and décor packages available upon request.
+              </p>
+            </div>
+            <div class="value-card">
+              <span
+                class="material-symbols-outlined"
+                style="
+                  font-size: 2rem;
+                  color: #be8c32;
+                  margin-bottom: 1rem;
+                  display: block;
+                "
+                >support_agent</span
+              >
+              <h4 class="label" style="margin-bottom: 0.5rem">
+                Dedicated Concierge
+              </h4>
+              <p style="font-size: 0.875rem; color: #4c4546; line-height: 1.6">
+                A dedicated coordinator assigned to every event.
+              </p>
+            </div>
+            <div class="value-card">
+              <span
+                class="material-symbols-outlined"
+                style="
+                  font-size: 2rem;
+                  color: #be8c32;
+                  margin-bottom: 1rem;
+                  display: block;
+                "
+                >wifi</span
+              >
+              <h4 class="label" style="margin-bottom: 0.5rem">Connectivity</h4>
+              <p style="font-size: 0.875rem; color: #4c4546; line-height: 1.6">
+                Gigabit fibre broadband throughout the venue for seamless
+                presentations.
+              </p>
+            </div>
+            <div class="value-card">
+              <span
+                class="material-symbols-outlined"
+                style="
+                  font-size: 2rem;
+                  color: #be8c32;
+                  margin-bottom: 1rem;
+                  display: block;
+                "
+                >local_parking</span
+              >
+              <h4 class="label" style="margin-bottom: 0.5rem">
+                Parking &amp; Valet
+              </h4>
+              <p style="font-size: 0.875rem; color: #4c4546; line-height: 1.6">
+                Ample parking available for all event guests.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background: #000; padding: 80px 2rem; text-align: center">
+        <h2
+          style="
+            font-family: &quot;Noto Serif&quot;, serif;
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 0.75rem;
+          "
+        >
+          Plan Your Next Event
+        </h2>
+        <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 2rem">
+          Contact us to check availability and get a quote
+        </p>
+        <div
+          style="
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+          "
+        >
+          <a
+            href="tel:025528397"
+            style="
+              display: inline-block;
+              background: #be8c32;
+              color: #fff;
+              padding: 1rem 2rem;
+              font-size: 0.75rem;
+              letter-spacing: 0.1em;
+              text-transform: uppercase;
+              font-weight: 700;
+              text-decoration: none;
+            "
+            >Call 025-528397</a
+          >
+          <button
+            class="btn-outline"
+            onclick="showPage('booking')"
+            style="border-color: #fff; color: #fff; padding: 1rem 2rem"
+          >
+            Enquire Online
+          </button>
+        </div>
+      </div>
+
+      <div id="footer-seminar"></div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!--  PAGE: ABOUT -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page" id="page-about">
+      <div class="hero" style="height: 520px">
+        <img
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtJ108WqY6O5SllJreKOcZTgWUGazK14JluCkvkxXRgEg2hMtYNUKY1X9Ozzul4-YHp7Hs8AQo4X4ZJyainsKzjvFt-UGeNZqNhVkWZ-JTV2P6ew04mPgLBsolXg0IZtcUGCNbIWfZ-CLuLIn9L1SEjyy2zgQqdUzYnhgzsI-LCH9NHZDYlY5S-hB4SgfT2prPaQaiUJZGZkgXozSz-3EoP7hMu9EQe4yFnm8gvPl7fjGBzDRWdnRWwEecl_kLXur-EuOVxwyMl08"
+          alt="Hotel exterior"
+        />
+        <div class="hero-overlay"></div>
+        <div
+          class="hero-content"
+          style="text-align: center; width: 100%; padding: 0 2rem"
+        >
+          <span
+            class="label"
+            style="
+              color: #be8c32;
+              letter-spacing: 0.2em;
+              display: block;
+              margin-bottom: 0.75rem;
+            "
+            >Established in 2008</span
+          >
+          <h1
+            style="
+              font-family: &quot;Noto Serif&quot;, serif;
+              font-size: clamp(2.5rem, 5vw, 4rem);
+              font-weight: 400;
+            "
+          >
+            Our Story
+          </h1>
+        </div>
+      </div>
+
+      <div class="section">
+        <div
+          class="container"
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+          "
+        >
+          <div>
+            <span
+              class="label"
+              style="color: #be8c32; display: block; margin-bottom: 0.75rem"
+              >The Spirit of Ratna Inn</span
+            >
+            <h2
+              style="
+                font-family: &quot;Noto Serif&quot;, serif;
+                font-size: 2.25rem;
+                font-weight: 400;
+                line-height: 1.2;
+                margin-bottom: 1rem;
+              "
+            >
+              A Legacy of Warm Nepali Hospitality
+            </h2>
+            <div class="gold-line"></div>
+            <p style="color: #4c4546; line-height: 1.75; margin-bottom: 1.5rem">
+              Founded in 2008 in the heart of Dharan, Hotel The Ratna Inn was
+              built on a simple belief: every guest deserves to feel at home, no
+              matter how far they have traveled.
+            </p>
+            <p style="color: #4c4546; line-height: 1.75; margin-bottom: 1.5rem">
+              Nestled in Binayak Path, we have become the preferred stay for
+              corporate travelers, government delegations, and leisure seekers
+              exploring Eastern Nepal — a gateway to the hills and the terai.
+            </p>
+            <p style="color: #4c4546; line-height: 1.75">
+              Our staff — many from the Dharan community itself — bring genuine
+              warmth and local knowledge to every interaction, ensuring your
+              stay is not just comfortable, but memorable.
+            </p>
+          </div>
+          <div>
+            <img
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVqFAkv2XxdOUWyjpxdS1gxwnUs4OpnKhhkpyeXU9lwLZot1Q2olBbLE-IoFqAQb865GWadc_EvVr3egQxLx6xxhrCKgjcP1Elcx8Tc4vfdeepyedn5zp6lbn9gA_dOD4quktZTlumuozFHEvxz5-j8S-28mh00IEjlIluGhGZGWaiwl_uEaMdqDL1X0hQuuh1VRISZEl6Sp0Nl7U7EITNGug3DHoAfHioQykjhNsKwk2KBkNUDPsO9NRQPRyhCuIZCoOWLrtWeks"
+              alt="Hotel lobby"
+              style="width: 100%; aspect-ratio: 4/5; object-fit: cover"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Values -->
+      <div style="background: #eeeeee; padding: 80px 2rem">
+        <div class="container">
+          <h2
+            style="
+              font-family: &quot;Noto Serif&quot;, serif;
+              font-size: 2rem;
+              font-weight: 400;
+              text-align: center;
+              margin-bottom: 3rem;
+            "
+          >
+            Our Core Values
+          </h2>
+          <div class="grid-3">
+            <div class="value-card">
+              <span
+                class="material-symbols-outlined"
+                style="
+                  font-size: 2rem;
+                  color: #be8c32;
+                  margin-bottom: 1rem;
+                  display: block;
+                "
+                >star</span
+              >
+              <h3
+                style="
+                  font-family: &quot;Noto Serif&quot;, serif;
+                  font-size: 1.35rem;
+                  margin-bottom: 0.75rem;
+                "
+              >
+                Unmatched Quality
+              </h3>
+              <p style="color: #4c4546; line-height: 1.65; font-size: 0.9rem">
+                We hold every aspect of the guest experience to the highest
+                standard — from the thread count of our linens to the response
+                time of our team.
+              </p>
+            </div>
+            <div class="value-card">
+              <span
+                class="material-symbols-outlined"
+                style="
+                  font-size: 2rem;
+                  color: #be8c32;
+                  margin-bottom: 1rem;
+                  display: block;
+                "
+                >favorite</span
+              >
+              <h3
+                style="
+                  font-family: &quot;Noto Serif&quot;, serif;
+                  font-size: 1.35rem;
+                  margin-bottom: 0.75rem;
+                "
+              >
+                Guest First
+              </h3>
+              <p style="color: #4c4546; line-height: 1.65; font-size: 0.9rem">
+                Every decision we make begins with one question: how does this
+                serve our guest? Your comfort is our highest priority.
+              </p>
+            </div>
+            <div class="value-card">
+              <span
+                class="material-symbols-outlined"
+                style="
+                  font-size: 2rem;
+                  color: #be8c32;
+                  margin-bottom: 1rem;
+                  display: block;
+                "
+                >verified</span
+              >
+              <h3
+                style="
+                  font-family: &quot;Noto Serif&quot;, serif;
+                  font-size: 1.35rem;
+                  margin-bottom: 0.75rem;
+                "
+              >
+                Integrity
+              </h3>
+              <p style="color: #4c4546; line-height: 1.65; font-size: 0.9rem">
+                Transparent pricing, honest communication, and a commitment to
+                doing the right thing — always.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials -->
+      <div class="section">
+        <div class="container">
+          <h2
+            style="
+              font-family: &quot;Noto Serif&quot;, serif;
+              font-size: 2rem;
+              font-weight: 400;
+              margin-bottom: 3rem;
+            "
+          >
+            What Our Guests Say
+          </h2>
+          <div class="grid-2">
+            <div style="border-left: 4px solid #be8c32; padding-left: 1.5rem">
+              <p
+                style="
+                  font-family: &quot;Noto Serif&quot;, serif;
+                  font-style: italic;
+                  font-size: 1.05rem;
+                  line-height: 1.7;
+                  margin-bottom: 1.25rem;
+                  color: #1b1b1b;
+                "
+              >
+                "The Ratna Inn was the perfect base for our corporate retreat in
+                Dharan. The seminar hall is excellent, the food is wonderful,
+                and the staff goes above and beyond."
+              </p>
+              <div style="display: flex; align-items: center; gap: 1rem">
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3JJAS6jdc9THtKsg91vqtl5W1sp9PD8WgS6HJaNOxyDtUNUlb26I4xKPu_yl_q1yAAt68LYibxEY2EUVEQ-A_AaqOc1Km1iEKS003FiqVSXnJbXNEhBLVyd5Z7gcH71GXv5N9Dd6JHt8IITzwxQEn7d3gOUGu6_vgkhov1NUFcjMgaq0WMGfE17E8-VFQ1dZmBcZ-_cUslttD-HT6Ros92MK5OoxkfeEJxFLrTkpshzBhLdjt6tF26ffLA8LJ3WKjbC4bFQXGv_w"
+                  alt="Guest"
+                  style="
+                    width: 48px;
+                    height: 48px;
+                    border-radius: 50%;
+                    object-fit: cover;
+                  "
+                />
+                <div>
+                  <div style="font-weight: 700; font-size: 0.875rem">
+                    Rajesh Mehta
+                  </div>
+                  <div style="font-size: 0.78rem; color: #535353">
+                    Business Traveler, Kathmandu
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="border-left: 4px solid #be8c32; padding-left: 1.5rem">
+              <p
+                style="
+                  font-family: &quot;Noto Serif&quot;, serif;
+                  font-style: italic;
+                  font-size: 1.05rem;
+                  line-height: 1.7;
+                  margin-bottom: 1.25rem;
+                  color: #1b1b1b;
+                "
+              >
+                "We hosted our daughter's wedding reception here. The team was
+                incredibly accommodating and the catering was superb. Highly
+                recommended to anyone in Eastern Nepal."
+              </p>
+              <div style="display: flex; align-items: center; gap: 1rem">
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8qHbU-8h0Z2RIk_Dic9DU3oQd_O6ahBzkkGWP4bOodTwuSEQ5W1L5saJ2XRlN6SjCq5_LBVcY6FHPs2tP-N9yYhASkfTyOC--UDTTC5R-qS1hwRwEpU72zVJF5F50w5Z44JAJRtUR7MiXhVSw4ib287Xlpr3wR70Z5SgQfhohoj7JZip2RdIxsx80I5qhC9AK_FRZ-TcdjH3FHVkZa9c4TxqScFiWwkaQPzBz5DHiNmMucXhbmUSqzFKdDG8YCkkeieK9oxlFFb4"
+                  alt="Guest"
+                  style="
+                    width: 48px;
+                    height: 48px;
+                    border-radius: 50%;
+                    object-fit: cover;
+                  "
+                />
+                <div>
+                  <div style="font-weight: 700; font-size: 0.875rem">
+                    Ananya Sharma
+                  </div>
+                  <div style="font-size: 0.78rem; color: #535353">
+                    Event Coordinator, Biratnagar
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div style="background: #000; padding: 80px 2rem; text-align: center">
+        <h2
+          style="
+            font-family: &quot;Noto Serif&quot;, serif;
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 0.75rem;
+          "
+        >
+          Experience Our Hospitality
+        </h2>
+        <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 2rem">
+          Join the thousands of guests who call The Ratna Inn their home in
+          Dharan
+        </p>
+        <button
+          class="btn-gold"
+          onclick="showPage('booking')"
+          style="padding: 1rem 2.5rem"
+        >
+          Book Your Stay
+        </button>
+      </div>
+
+      <div id="footer-about"></div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!--  ROOM DETAIL MODAL -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="modal-backdrop" id="room-modal">
+      <div class="modal">
+        <button class="modal-close" onclick="closeModal('room-modal')">
+          ✕
+        </button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!--  BOOKING SUCCESS MODAL -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="modal-backdrop" id="success-modal">
+      <div class="modal" style="text-align: center; padding: 3rem 2.5rem">
+        <span
+          class="material-symbols-outlined"
+          style="
+            font-size: 3.5rem;
+            color: #be8c32;
+            display: block;
+            margin-bottom: 1rem;
+          "
+          >check_circle</span
+        >
+        <h2
+          style="
+            font-family: &quot;Noto Serif&quot;, serif;
+            font-size: 1.75rem;
+            margin-bottom: 0.75rem;
+          "
+        >
+          Reservation Received!
+        </h2>
+        <p style="color: #4c4546; margin-bottom: 0.5rem">
+          Thank you for choosing Hotel The Ratna Inn, Dharan.
+        </p>
+        <p style="color: #4c4546; margin-bottom: 2rem">
+          A confirmation email has been sent to your address. Our team will
+          contact you within 24 hours to confirm your booking.
+        </p>
+        <div
+          style="
+            background: #f9f9f9;
+            border: 1px solid #e2e2e2;
+            padding: 1.25rem;
+            margin-bottom: 2rem;
+            text-align: left;
+          "
+        >
+          <div
+            class="label"
+            style="font-size: 0.65rem; color: #535353; margin-bottom: 0.5rem"
+          >
+            For queries, contact us:
+          </div>
+          <p style="font-size: 0.9rem; font-weight: 600">025-528397</p>
+          <p style="font-size: 0.875rem; color: #4c4546">
+            stay@theratnainn.com.np
+          </p>
+        </div>
+        <button
+          class="btn-primary"
+          onclick="
+            closeModal('success-modal');
+            showPage('home');
+          "
+          style="width: 100%"
+        >
+          Back to Home
+        </button>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+      <span
+        class="material-symbols-outlined"
+        style="font-size: 1.25rem; color: #be8c32"
+        >check_circle</span
+      >
+      <span id="toast-msg">Done!</span>
+    </div>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!--  FOOTER TEMPLATE (injected into each page) -->
+    <!-- ══════════════════════════════════════════════ -->
+    <template id="footer-tpl">
+      <footer>
+        <div class="footer-inner">
+          <div class="footer-grid">
+            <div>
+              <div
+                style="
+                  font-family: &quot;Noto Serif&quot;, serif;
+                  font-size: 1.1rem;
+                  font-weight: 700;
+                  margin-bottom: 1rem;
+                "
+              >
+                Hotel The Ratna Inn
+              </div>
+              <p
+                style="
+                  color: #9ca3af;
+                  font-size: 0.875rem;
+                  line-height: 1.6;
+                  margin-bottom: 1.25rem;
+                  font-family: &quot;Noto Serif&quot;, serif;
+                "
+              >
+                Experience a stay defined by elegance and genuine Nepali
+                hospitality in the heart of Dharan.
+              </p>
+              <div style="display: flex; gap: 0.75rem">
+                <span
+                  class="material-symbols-outlined"
+                  style="color: #be8c32; cursor: pointer"
+                  title="Website"
+                  >public</span
+                >
+                <span
+                  class="material-symbols-outlined"
+                  style="color: #be8c32; cursor: pointer"
+                  title="Instagram"
+                  >photo_camera</span
+                >
+                <span
+                  class="material-symbols-outlined"
+                  style="color: #be8c32; cursor: pointer"
+                  title="Email"
+                  >mail</span
+                >
+              </div>
+            </div>
+            <div>
+              <div
+                style="
+                  font-size: 0.7rem;
+                  letter-spacing: 0.12em;
+                  text-transform: uppercase;
+                  font-weight: 700;
+                  margin-bottom: 1.25rem;
+                  color: #fff;
+                "
+              >
+                Navigation
+              </div>
+              <a class="footer-link" onclick="showPage('home')">Home</a>
+              <a class="footer-link" onclick="showPage('rooms')"
+                >Rooms &amp; Suites</a
+              >
+              <a class="footer-link" onclick="showPage('seminar')"
+                >Seminar Hall</a
+              >
+              <a class="footer-link" onclick="showPage('dining')">Restaurant</a>
+              <a class="footer-link" onclick="showPage('about')">About Us</a>
+            </div>
+            <div>
+              <div
+                style="
+                  font-size: 0.7rem;
+                  letter-spacing: 0.12em;
+                  text-transform: uppercase;
+                  font-weight: 700;
+                  margin-bottom: 1.25rem;
+                  color: #fff;
+                "
+              >
+                Company
+              </div>
+              <a class="footer-link" onclick="showPage('about')">Our Story</a>
+              <a class="footer-link" href="#">Careers</a>
+              <a class="footer-link" href="#">Privacy Policy</a>
+              <a class="footer-link" href="#">Terms of Service</a>
+            </div>
+            <div>
+              <div
+                style="
+                  font-size: 0.7rem;
+                  letter-spacing: 0.12em;
+                  text-transform: uppercase;
+                  font-weight: 700;
+                  margin-bottom: 1.25rem;
+                  color: #fff;
+                "
+              >
+                Contact
+              </div>
+              <p
+                style="
+                  color: #9ca3af;
+                  font-size: 0.875rem;
+                  line-height: 1.7;
+                  font-family: &quot;Noto Serif&quot;, serif;
+                "
+              >
+                Binayak Path<br />Dharan 56700, Sunsari<br />Province No. 1,
+                Nepal
+              </p>
+              <p
+                style="
+                  color: #9ca3af;
+                  font-size: 0.875rem;
+                  margin-top: 0.75rem;
+                  font-family: &quot;Noto Serif&quot;, serif;
+                "
+              >
+                T: 025-528397<br />E: stay@theratnainn.com.np
+              </p>
+            </div>
+          </div>
+          <div
+            style="
+              border-top: 1px solid #374151;
+              padding-top: 1.5rem;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              flex-wrap: wrap;
+              gap: 1rem;
+            "
+          >
+            <p
+              style="
+                color: #6b7280;
+                font-size: 0.78rem;
+                font-family: &quot;Noto Serif&quot;, serif;
+              "
+            >
+              © 2025 Hotel The Ratna Inn. All rights reserved.
+            </p>
+            <p
+              style="
+                color: #6b7280;
+                font-size: 0.78rem;
+                font-family: &quot;Noto Serif&quot;, serif;
+              "
+            >
+              Binayak Path, Dharan, Nepal
+            </p>
+          </div>
+        </div>
+      </footer>
+    </template>
+
+    <script>
+      // ─── INJECT FOOTERS ───────────────────────────────────────────────────────
+      document.querySelectorAll('[id^="footer-"]').forEach((el) => {
+        el.innerHTML = document.getElementById("footer-tpl").innerHTML;
+      });
+
+      // ─── PAGE ROUTING ────────────────────────────────────────────────────────
+      const pages = ["home", "rooms", "booking", "dining", "seminar", "about"];
+      function showPage(id) {
+        pages.forEach((p) => {
+          document.getElementById("page-" + p)?.classList.remove("active");
+          document.getElementById("nav-" + p)?.classList.remove("active");
+        });
+        document.getElementById("page-" + id)?.classList.add("active");
+        document.getElementById("nav-" + id)?.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // ─── MOBILE MENU ────────────────────────────────────────────────────────
+      function toggleMobile() {
+        document.getElementById("mobile-menu").classList.toggle("open");
+      }
+
+      // ─── PRICE ESTIMATOR ─────────────────────────────────────────────────────
+      function calcEstimate() {
+        const pricePerNight = parseInt(
+          document.getElementById("est-room")?.value || 4500,
+        );
+        const nights = parseInt(
+          document.getElementById("est-nights")?.value || 1,
+        );
+        const total = pricePerNight * (nights < 1 ? 1 : nights);
+        const formatted = new Intl.NumberFormat("ne-NP").format(total);
+        document.getElementById("est-total").textContent = "रू " + formatted;
+      }
+
+      // ─── BOOKING STEPS ───────────────────────────────────────────────────────
+      function setStep(n) {
+        [1, 2, 3].forEach((i) => {
+          const step = document.getElementById("booking-step-" + i);
+          const tab = document.getElementById("step-tab-" + i);
+          if (step) step.style.display = i === n ? "block" : "none";
+          if (tab) {
+            tab.style.borderBottomColor = i === n ? "#000" : "transparent";
+            tab.style.color = i === n ? "#000" : "#535353";
+          }
+        });
+        if (n === 3) selectPayment("fonepay");
+      }
+
+      // ─── BOOKING SUMMARY UPDATE ──────────────────────────────────────────────
+      function updateBookingSummary() {
+        const roomSelect = document.getElementById("b-roomtype");
+        const checkin = document.getElementById("b-checkin")?.value;
+        const checkout = document.getElementById("b-checkout")?.value;
+        const roomText =
+          roomSelect?.options[roomSelect?.selectedIndex]?.text || "Deluxe King";
+        const roomPrice = parseInt(roomSelect?.value || 4500);
+
+        document.getElementById("sum-room").textContent = roomText
+          .split("—")[0]
+          .trim();
+        document.getElementById("sum-checkin").textContent = checkin
+          ? new Date(checkin).toLocaleDateString("en-NP", {
+              day: "numeric",
+              month: "short",
+            })
+          : "—";
+        document.getElementById("sum-checkout").textContent = checkout
+          ? new Date(checkout).toLocaleDateString("en-NP", {
+              day: "numeric",
+              month: "short",
+            })
+          : "—";
+
+        let nights = 0;
+        if (checkin && checkout) {
+          nights = Math.max(
+            0,
+            Math.round((new Date(checkout) - new Date(checkin)) / 86400000),
+          );
+        }
+        document.getElementById("sum-nights").textContent =
+          nights > 0 ? nights + " night" + (nights > 1 ? "s" : "") : "—";
+        const total =
+          nights > 0
+            ? new Intl.NumberFormat("ne-NP").format(roomPrice * nights)
+            : new Intl.NumberFormat("ne-NP").format(roomPrice);
+        document.getElementById("sum-total").textContent = "रू " + total;
+      }
+
+      // ─── PAYMENT SELECTION ───────────────────────────────────────────────────
+      function selectPayment(method) {
+        ["fonepay", "cash"].forEach((m) => {
+          document.getElementById("pay-" + m)?.classList.remove("selected");
+          const check = document.getElementById("check-" + m);
+          if (check) {
+            check.style.background = "";
+            check.style.borderColor = "#cfc4c5";
+            check.innerHTML = "";
+          }
+        });
+        const chosen = document.getElementById("pay-" + method);
+        const chosenCheck = document.getElementById("check-" + method);
+        chosen?.classList.add("selected");
+        if (chosenCheck) {
+          chosenCheck.style.background = "#BE8C32";
+          chosenCheck.style.borderColor = "#BE8C32";
+          chosenCheck.innerHTML =
+            '<div style="width:8px;height:8px;border-radius:50%;background:#fff"></div>';
+        }
+        document.getElementById("fonepay-section").style.display =
+          method === "fonepay" ? "block" : "none";
+        window._selectedPayment = method;
+      }
+
+      // ─── BOOKING SUBMISSION ──────────────────────────────────────────────────
+      function submitBooking() {
+        const name = document.getElementById("b-name")?.value.trim();
+        const email = document.getElementById("b-email")?.value.trim();
+        const phone = document.getElementById("b-phone")?.value.trim();
+        if (!name || !email || !phone) {
+          showToast("Please fill in your name, email, and phone number.");
+          setStep(1);
+          return;
+        }
+        const checkin = document.getElementById("b-checkin")?.value;
+        const checkout = document.getElementById("b-checkout")?.value;
+        if (!checkin || !checkout) {
+          showToast("Please select your check-in and check-out dates.");
+          setStep(2);
+          return;
+        }
+        document.getElementById("success-modal").classList.add("open");
+      }
+
+      // ─── ROOM MODAL ──────────────────────────────────────────────────────────
+      const roomData = {
+        deluxe: {
+          name: "Deluxe King Room",
+          price: "रू 4,500",
+          desc: "Our spacious Deluxe King is ideal for the corporate traveler or couple seeking a refined stay in Dharan. Featuring a plush king-sized bed, blackout curtains, and a dedicated work desk.",
+          amenities: [
+            "King Bed",
+            "City View",
+            "Smart TV",
+            "High-Speed Wi-Fi",
+            "Air Conditioning",
+            "In-Room Safe",
+            "Private Bathroom",
+            "24/7 Room Service",
+          ],
+          img: "https://lh3.googleusercontent.com/aida-public/AB6AXuB5tz3rznKgDO2ffTXNbAhGVoundwGFdBOcQ9uhfXtk8PefzzqIVfSQX2SbpspMnxyh7w7hqdHancYrFlA15g3RiSTHUcs3FekzkN5yAoP_te0BXkeR-uP6kXaqM3wm7QuSj_dDISgCe_IXpLaZ1KF3x392IlUXw-WHKlv1MDq4Ms3BbqTUn1gRGGT4Z581IZJyyen9h5fwnVgBJ7WA_rAlmd8AfFgAp0db0UjPHMB-e8Gyg8LaTe6OYLfpKXcyXSMjLoEk-0mfiaI",
+        },
+        twin: {
+          name: "Luxury Twin Room",
+          price: "रू 3,800",
+          desc: "Two separate premium single beds with all modern amenities. Perfect for colleagues or friends traveling together who need their own space.",
+          amenities: [
+            "2 Single Beds",
+            "Smart TV",
+            "High-Speed Wi-Fi",
+            "Air Conditioning",
+            "Work Desk",
+            "Private Bathroom",
+            "24/7 Room Service",
+          ],
+          img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCIi9PreH1zDa1UcfT_xH2OAxfZnC3T2WeL6mU_slFj_9hV7oRTgbJj1QXWXOyDc8lP51oCLg8lsts23yuBDbEr9b7a5UlALG2TDUKubZUUWSFz_-MYO15Sh4dqHyC2k3ABHC6vxaA-jV9nBs0CC5LixKvXT0HVehei0EOGqlzveteZaFLfgmbDxH1kx8PLjpBWYdARFhH22qqYL5gZVp6hCMVC3ccxLa5Naz0wsRoqvRIZAaNS00Ge8wj03UqQsNl1dqNiA9oda_w",
+        },
+        studio: {
+          name: "Boutique Studio",
+          price: "रू 3,200",
+          desc: "A cozy and quiet studio suite for the solo traveler. Smart, efficient, and everything you need — nothing you don't.",
+          amenities: [
+            "Double Bed",
+            "Smart TV",
+            "Wi-Fi",
+            "Air Conditioning",
+            "Mini Fridge",
+            "Private Bathroom",
+          ],
+          img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAJeCPlcBd7XmjnOZJ0Vhmb13j3CJfkq09sB2W_Ud48FVUg4eTIvU2_m-vMX-ODJU551u8bquJ8EUx5EFgS8M6DLW-12AvaLjm1WtYqFOlFw8G9tI6J2sjoV38JcSvVMbzfFVsTN847HRctwWL_FHJ5yVRcg54XZaHYblxfFjLwXlkGwFa_EDl3C7RYK2RsfyP-MdkTew7i3D2NXHTbW83dLr1Uvotwla_KxLj2WTpluLOplmZ394-590-1l6nf4uLpUIBKaAHoERM",
+        },
+        suite: {
+          name: "The Royal Suite",
+          price: "रू 8,500",
+          desc: "Our most prestigious accommodation. Panoramic views of Dharan, a private lounge area, luxury bathroom with soaking tub, and dedicated butler service.",
+          amenities: [
+            "King Bed",
+            "Panoramic View",
+            "Private Lounge",
+            "Soaking Tub",
+            "Mini Bar",
+            "Smart TV",
+            "Balcony",
+            "Butler Service",
+            "24/7 Room Service",
+          ],
+          img: "https://lh3.googleusercontent.com/aida-public/AB6AXuB7KWx9kWnrL7DGksgzdnVRyz_ZeHkbzQ_NYzRsx4arjTNXIezpOPF2VINy-YTfllLUG2k6Lr-uWItG24c1u6qj-mScVRT0RoO0SIAHqzlG38JcyEffoM9vnsn2UZggPAS3cySZy0284YXgrBa_1aVDkpQxcVNDK3wdeEYKX1TDwYOZsQtbO76ryFs3lhVrLwmkV6O3C_fBEcHufooENfbK3z4wdOz46-UebPuX7jrGgVQnz3RUqbyV7IZQ2v7qONvbrD6U2IlZLq4",
+        },
+      };
+
+      function openRoomModal(key) {
+        const r = roomData[key];
+        if (!r) return;
+        document.getElementById("modal-body").innerHTML = `
+    <img src="${r.img}" alt="${r.name}" style="width:100%;height:220px;object-fit:cover;margin-bottom:1.5rem"/>
+    <h2 style="font-family:'Noto Serif',serif;font-size:1.6rem;font-weight:400;margin-bottom:0.25rem">${r.name}</h2>
+    <div style="font-family:'Noto Serif',serif;font-size:1.25rem;color:#BE8C32;margin-bottom:1rem">${r.price} <span style="font-size:0.75rem;font-family:'Be Vietnam Pro',sans-serif;color:#535353">/ night</span></div>
+    <p style="color:#4c4546;line-height:1.65;font-size:0.9rem;margin-bottom:1.25rem">${r.desc}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.75rem">
+      ${r.amenities.map((a) => `<span style="background:#eeeeee;padding:0.3rem 0.75rem;font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:600">${a}</span>`).join("")}
+    </div>
+    <button class="btn-primary" onclick="closeModal('room-modal');showPage('booking')" style="width:100%;padding:1rem">Book This Room</button>
+  `;
+        document.getElementById("room-modal").classList.add("open");
+      }
+
+      function closeModal(id) {
+        document.getElementById(id)?.classList.remove("open");
+      }
+
+      // Close modals on backdrop click
+      document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+        bd.addEventListener("click", (e) => {
+          if (e.target === bd) bd.classList.remove("open");
+        });
+      });
+
+      // ─── TOAST ────────────────────────────────────────────────────────────────
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        document.getElementById("toast-msg").textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 3500);
+      }
+
+      // ─── NEWSLETTER ───────────────────────────────────────────────────────────
+      function subscribeEmail() {
+        showToast("Thank you! You've been subscribed.");
+      }
+
+      // ─── HOVER GRAYSCALE on bento images ─────────────────────────────────────
+      document.querySelectorAll(".room-card img").forEach((img) => {
+        img
+          .closest(".room-card")
+          ?.addEventListener("mouseenter", () => (img.style.filter = ""));
+        img.closest(".room-card")?.addEventListener("mouseleave", () => {
+          if (
+            img.style.filter !== undefined &&
+            img.getAttribute("style")?.includes("grayscale")
+          )
+            img.style.filter = "grayscale(40%)";
+        });
+      });
+
+      // Set default check-in/checkout dates
+      (function setDefaultDates() {
+        const today = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const dayAfter = new Date(today);
+        dayAfter.setDate(dayAfter.getDate() + 2);
+        const fmt = (d) => d.toISOString().split("T")[0];
+        ["b-checkin", "quick-checkin"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.value = fmt(tomorrow);
+        });
+        ["b-checkout", "quick-checkout"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.value = fmt(dayAfter);
+        });
+        updateBookingSummary();
+      })();
+
+      window._selectedPayment = "fonepay";
+    </script>
+  </body>
+</html>
