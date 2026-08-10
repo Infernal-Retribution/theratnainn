@@ -49,7 +49,7 @@ Living source of truth for the **staff portal rebuild**. Guest-site facts remain
 | 2 | Connections & blueprint → `docs/archive/03_BLUEPRINT.md` (archived — see /docs/archive/) | Done |
 | 3 | Design system audit → `docs/archive/04_DESIGN_AUDIT.md` (archived — see /docs/archive/) | Done |
 | 4 | Consolidated build spec → `docs/05_BUILD_SPEC.md` | Done |
-| 5 | Implementation (one panel at a time) | ☐ Not started |
+| 5 | Implementation (one panel at a time) | In progress |
 
 ### Phase 5 panel checklist (start only after Phase 4 confirmed)
 
@@ -75,12 +75,10 @@ Living source of truth for the **staff portal rebuild**. Guest-site facts remain
 bookings_management: built with mock data (src/data/staff/bookings.js),
 components BookingsStatRow / BookingsCalendar / BookingDetailPanel in
 src/components/staff/, view at src/views/staff/BookingsView.vue.
-'Proceed to Check-in' button is commented but not wired — will route
-to /staff/checkin once that panel is built.
-NOTE (2026-08-10): BookingsView.vue / BookingDetailPanel.vue /
-src/data/staff/bookings.js are NOT present on disk in this workspace;
-router still uses StaffPlaceholderView for /staff/bookings — Proceed
-to Check-in wiring could not be completed until those files exist.
+Route `/staff/bookings` → BookingsView (not placeholder).
+'Proceed to Check-in' routes to `/staff/checkin` (existing CheckInOutView).
+Monthly toggle chrome only — monthly grid deferred (05_BUILD_SPEC backlog).
+Wedding Dinner span follows HTML (Sat only; PNG Sat–Sun DISCREPANCY).
 
 check_in_out: built with mock data (src/data/staff/checkinout.js),
 components CheckInOutStats / DailyRoster / RoomInventoryWidget /

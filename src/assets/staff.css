@@ -455,6 +455,386 @@
   text-underline-offset: 3px;
 }
 
+/* Bookings Management (05_BUILD_SPEC.md ### Bookings Management) */
+.bk-search {
+  margin-bottom: 1.25rem;
+  max-width: 28rem;
+}
+
+.bk-search .form-label {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.bk-stat-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 0.8rem;
+  color: #be8c32;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.bk-calendar-wrap {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  margin-bottom: 1.5rem;
+}
+
+.bk-calendar-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e2e2e2;
+}
+
+.bk-view-toggle {
+  display: flex;
+  background: #f3f3f3;
+  padding: 0.2rem;
+}
+
+.bk-view-btn {
+  border: none;
+  background: transparent;
+  padding: 0.5rem 1.25rem;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #535353;
+  cursor: pointer;
+}
+
+.bk-view-btn--active {
+  background: #000;
+  color: #fff;
+}
+
+.bk-monthly-note {
+  margin: 1rem 1.25rem 1.25rem;
+}
+
+.bk-calendar {
+  overflow-x: auto;
+}
+
+.bk-calendar-header,
+.bk-calendar-row {
+  display: grid;
+  grid-template-columns: 120px minmax(420px, 1fr);
+  border-bottom: 1px solid #eeeeee;
+  min-width: 640px;
+}
+
+.bk-calendar-header {
+  background: #f9f9f9;
+}
+
+.bk-calendar-corner,
+.bk-calendar-row-label {
+  padding: 0.85rem 1rem;
+  border-right: 1px solid #eeeeee;
+  background: #f9f9f9;
+}
+
+.bk-calendar-row-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #535353;
+  display: flex;
+  align-items: center;
+}
+
+.bk-calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  position: relative;
+  min-height: 5rem;
+}
+
+.bk-calendar-day {
+  padding: 0.75rem 0.35rem;
+  text-align: center;
+  border-right: 1px solid #eeeeee;
+}
+
+.bk-calendar-day:last-child {
+  border-right: none;
+}
+
+.bk-calendar-day-label {
+  margin: 0;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #535353;
+}
+
+.bk-calendar-day-num {
+  margin: 0.15rem 0 0;
+  font-family: 'Noto Serif', serif;
+  font-size: 1.1rem;
+  color: #000;
+}
+
+.bk-calendar-day--highlight .bk-calendar-day-label,
+.bk-calendar-day--highlight .bk-calendar-day-num {
+  color: #be8c32;
+}
+
+.bk-calendar-cell {
+  border-right: 1px solid #eeeeee;
+  min-height: 5rem;
+  grid-row: 1;
+}
+
+.bk-calendar-cell:last-of-type {
+  border-right: none;
+}
+
+.bk-calendar-block {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  margin: 0.5rem 0.35rem;
+  min-height: 3rem;
+  padding: 0.4rem 0.55rem;
+  border: none;
+  border-left: 4px solid rgba(0, 0, 0, 0.2);
+  text-align: left;
+  cursor: pointer;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1rem;
+}
+
+.bk-calendar-block-title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bk-calendar-block-sub {
+  font-size: 0.65rem;
+  opacity: 0.85;
+}
+
+.bk-calendar-block--gold {
+  background: #be8c32;
+  color: #fff;
+}
+
+.bk-calendar-block--black {
+  background: #000;
+  color: #fff;
+  border-left-color: #be8c32;
+}
+
+.bk-calendar-block--muted {
+  background: #eeeeee;
+  color: #535353;
+  border-left-color: #7e7576;
+}
+
+.bk-calendar-block--gold-soft {
+  background: rgba(190, 140, 50, 0.12);
+  color: #be8c32;
+  border-left-color: #be8c32;
+}
+
+.bk-calendar-block--selected {
+  outline: 2px solid #000;
+  outline-offset: 1px;
+}
+
+.bk-detail {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.bk-detail-main {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  padding: 1.5rem;
+}
+
+.bk-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.bk-detail-header h2 {
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bk-status {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  background: #f0fdf4;
+  color: #15803d;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bk-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.bk-field-label {
+  margin: 0 0 0.25rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #535353;
+}
+
+.bk-field-value {
+  margin: 0;
+  font-family: 'Noto Serif', serif;
+  font-size: 1.1rem;
+  color: #000;
+}
+
+.bk-field-sub {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  color: #535353;
+}
+
+.bk-services {
+  border-top: 1px solid #eeeeee;
+  padding-top: 1rem;
+}
+
+.bk-service-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  font-size: 0.85rem;
+  color: #535353;
+}
+
+.bk-service-amount {
+  color: #000;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bk-detail-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bk-actions {
+  background: #000;
+  color: #fff;
+  padding: 1.5rem;
+}
+
+.bk-actions h3 {
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.bk-action-btn {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: #fff;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.bk-action-btn:last-child {
+  margin-bottom: 0;
+}
+
+.bk-action-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.bk-action-btn--gold {
+  border-color: #be8c32;
+  background: #be8c32;
+  color: #000;
+}
+
+.bk-action-btn--gold:hover {
+  background: #a67a2b;
+  border-color: #a67a2b;
+  color: #000;
+}
+
+.bk-requests {
+  background: rgba(190, 140, 50, 0.1);
+  border: 1px solid rgba(190, 140, 50, 0.25);
+  padding: 1.5rem;
+}
+
+.bk-requests h3 {
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.bk-requests p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #535353;
+  font-style: italic;
+}
+
+@media (max-width: 960px) {
+  .bk-detail {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .bk-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* States */
 .staff-state {
   padding: 2rem 1rem;

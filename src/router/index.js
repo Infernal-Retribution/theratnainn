@@ -8,6 +8,7 @@ import AboutView from '../views/AboutView.vue'
 import StaffLayout from '../views/staff/StaffLayout.vue'
 import StaffPlaceholderView from '../views/staff/StaffPlaceholderView.vue'
 import StaffDashboardView from '../views/staff/StaffDashboardView.vue'
+import BookingsView from '../views/staff/BookingsView.vue'
 import CheckInOutView from '../views/staff/CheckInOutView.vue'
 
 const staffRoles = {
@@ -37,7 +38,7 @@ const routes = [
       {
         path: 'bookings',
         name: 'staff-bookings',
-        component: StaffPlaceholderView,
+        component: BookingsView,
         meta: { roles: staffRoles.both },
       },
       {
