@@ -455,6 +455,286 @@
   text-underline-offset: 3px;
 }
 
+/* Rooms Management (05_BUILD_SPEC.md ### Rooms Management) */
+.rm-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.rm-header-main {
+  flex: 1;
+  min-width: 12rem;
+}
+
+.rm-header-main h1 {
+  font-size: 2rem;
+  margin-bottom: 0.35rem;
+}
+
+.rm-header-main p {
+  margin: 0;
+  color: #535353;
+}
+
+.rm-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.rm-stat-card {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-bottom-width: 3px;
+  padding: 0.85rem 1rem;
+  min-width: 7.5rem;
+}
+
+.rm-stat-card--available {
+  border-bottom-color: #22c55e;
+}
+
+.rm-stat-card--occupied {
+  border-bottom-color: #d97706;
+}
+
+.rm-stat-card--maintenance {
+  border-bottom-color: #ba1a1a;
+}
+
+.rm-stat-card .staff-metric-value {
+  font-size: 1.5rem;
+}
+
+.rm-add-btn {
+  align-self: flex-end;
+  white-space: nowrap;
+}
+
+.rm-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.staff-room-card {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  display: flex;
+  flex-direction: column;
+}
+
+.staff-room-card--maintenance .staff-room-card-body {
+  opacity: 0.65;
+}
+
+.staff-room-card-media {
+  position: relative;
+  height: 10rem;
+  background: #eeeeee;
+}
+
+.staff-room-card-media[data-status='available'] {
+  background: linear-gradient(135deg, #f3f3f3 0%, #e8e8e8 100%);
+}
+
+.staff-room-card-media[data-status='occupied'] {
+  background: linear-gradient(135deg, #2a2a2a 0%, #1b1b1b 100%);
+}
+
+.staff-room-card-media[data-status='maintenance'] {
+  background: #e2e2e2;
+}
+
+.staff-room-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 0.25rem 0.55rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #000;
+}
+
+.staff-room-status {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.staff-room-status[data-status='available'] {
+  background: #22c55e;
+}
+
+.staff-room-status[data-status='occupied'] {
+  background: #d97706;
+}
+
+.staff-room-status[data-status='maintenance'] {
+  background: #ba1a1a;
+}
+
+.staff-room-card-body {
+  padding: 1.15rem;
+  border-top: none;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.staff-room-card-body h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.25rem;
+}
+
+.staff-room-subtitle {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  color: #535353;
+  flex: 1;
+}
+
+.staff-room-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #eeeeee;
+}
+
+.staff-room-price {
+  font-family: 'Noto Serif', serif;
+  font-size: 1.05rem;
+  color: #be8c32;
+}
+
+.staff-room-price-unit {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 0.7rem;
+  color: #535353;
+  margin-left: 0.15rem;
+}
+
+.staff-room-action {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #000;
+  cursor: pointer;
+}
+
+.staff-room-action:hover {
+  color: #be8c32;
+}
+
+.rm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  padding: 1.15rem 1.25rem;
+}
+
+.rm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.rm-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #535353;
+}
+
+.rm-legend-swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  flex-shrink: 0;
+}
+
+.rm-legend-swatch--available {
+  background: #22c55e;
+}
+
+.rm-legend-swatch--occupied {
+  background: #d97706;
+}
+
+.rm-legend-swatch--service {
+  background: #ba1a1a;
+}
+
+.rm-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.rm-toolbar-actions .btn-outline {
+  padding: 0.45rem 1rem;
+  font-size: 0.65rem;
+}
+
+@media (max-width: 1100px) {
+  .rm-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .rm-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .rm-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rm-stats-row {
+    width: 100%;
+  }
+
+  .rm-stat-card {
+    flex: 1;
+  }
+
+  .rm-add-btn {
+    width: 100%;
+  }
+}
+
 /* Bookings Management (05_BUILD_SPEC.md ### Bookings Management) */
 .bk-search {
   margin-bottom: 1.25rem;

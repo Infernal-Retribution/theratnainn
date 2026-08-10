@@ -58,7 +58,7 @@ Living source of truth for the **staff portal rebuild**. Guest-site facts remain
 | 1 | `staff_dashboard` | Done |
 | 2 | `bookings_management` | ✅ Done |
 | 3 | `check_in_out` | ✅ Done |
-| 4 | `rooms_management` | ☐ |
+| 4 | `rooms_management` | ✅ Done |
 | 5 | `housekeeping_maintenance` | ☐ |
 | 6 | `guests_database` / `customer_database` | ☐ |
 | 7 | `payment_verification` | ☐ |
@@ -72,19 +72,22 @@ Living source of truth for the **staff portal rebuild**. Guest-site facts remain
 
 ### Implementation notes
 
-bookings_management: built with mock data (src/data/staff/bookings.js),
-components BookingsStatRow / BookingsCalendar / BookingDetailPanel in
-src/components/staff/, view at src/views/staff/BookingsView.vue.
-Route `/staff/bookings` → BookingsView (not placeholder).
-'Proceed to Check-in' routes to `/staff/checkin` (existing CheckInOutView).
-Monthly toggle chrome only — monthly grid deferred (05_BUILD_SPEC backlog).
-Wedding Dinner span follows HTML (Sat only; PNG Sat–Sun DISCREPANCY).
+bookings_management: verified/completed 2026-08-10 — see files
+src/data/staff/bookings.js, src/components/staff/BookingsStatRow.vue,
+BookingsCalendar.vue, BookingDetailPanel.vue, view at
+src/views/staff/BookingsView.vue, route wired to /staff/bookings.
 
 check_in_out: built with mock data (src/data/staff/checkinout.js),
 components CheckInOutStats / DailyRoster / RoomInventoryWidget /
 RecentTransactionsList in src/components/staff/, view at
 src/views/staff/CheckInOutView.vue (route /staff/checkin). Walk-in
 form intentionally not built (OQ7).
+
+rooms_management: verified/completed 2026-08-10 — mock src/data/staff/rooms.js
+(8 evidenced cards; totalUnits 17 copy per code.html; remaining units
+NOT YET VERIFIED). Components RoomInventoryStats / StaffRoomCard /
+RoomInventoryToolbar; view RoomsManagementView.vue; route /staff/rooms.
+Manage Guest stubbed with TODO → /staff/guests (03_BLUEPRINT.md).
 
 ---
 
