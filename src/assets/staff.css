@@ -1,0 +1,340 @@
+/* Staff portal panel styles — import from staff views only (05_BUILD_SPEC.md) */
+
+.staff-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  color: #1b1b1b;
+  font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+.staff-page h1,
+.staff-page h2,
+.staff-page h3 {
+  font-family: 'Noto Serif', serif;
+  font-weight: 400;
+  margin: 0;
+}
+
+.staff-page * {
+  border-radius: 0;
+}
+
+.staff-welcome {
+  margin-bottom: 1.5rem;
+}
+
+.staff-welcome h1 {
+  font-size: 1.75rem;
+  color: #000;
+}
+
+.staff-welcome p {
+  margin: 0.35rem 0 0;
+  color: #535353;
+  font-size: 0.95rem;
+}
+
+.staff-date {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #be8c32;
+  margin-bottom: 0.35rem;
+}
+
+/* Metric cards */
+.staff-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.staff-metric-card {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  padding: 1.25rem;
+}
+
+.staff-metric-card--dark {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+.staff-metric-card--banner {
+  background: #fffbf0;
+  border-color: #be8c32;
+  border-bottom: 3px solid #be8c32;
+}
+
+.staff-metric-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #535353;
+  margin-bottom: 0.5rem;
+}
+
+.staff-metric-card--dark .staff-metric-label {
+  color: #cfc4c5;
+}
+
+.staff-metric-value {
+  font-family: 'Noto Serif', serif;
+  font-size: 2rem;
+  color: #000;
+  line-height: 1.1;
+}
+
+.staff-metric-card--dark .staff-metric-value {
+  color: #be8c32;
+}
+
+.staff-metric-note {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: #535353;
+}
+
+.staff-metric-card--dark .staff-metric-note {
+  color: #eeeeee;
+}
+
+.staff-metric-bar {
+  height: 4px;
+  background: #eeeeee;
+  margin-top: 0.75rem;
+  overflow: hidden;
+}
+
+.staff-metric-bar-fill {
+  height: 100%;
+  background: #be8c32;
+}
+
+.staff-metric-banner-title {
+  font-family: 'Noto Serif', serif;
+  font-size: 1.1rem;
+  margin-bottom: 0.35rem;
+}
+
+/* Dashboard grid */
+.staff-dash-grid {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.staff-overview {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  padding: 1.25rem;
+}
+
+.staff-overview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.staff-overview-header h2 {
+  font-size: 1.35rem;
+}
+
+.staff-overview-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.staff-overview-section {
+  margin-top: 1.25rem;
+}
+
+.staff-overview-section:first-of-type {
+  margin-top: 0;
+}
+
+.staff-overview-section h3 {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #535353;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #e2e2e2;
+}
+
+.staff-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.staff-row:last-child {
+  border-bottom: none;
+}
+
+.staff-row-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.staff-row-title {
+  font-weight: 600;
+  color: #000;
+  margin: 0 0 0.25rem;
+}
+
+.staff-row-sub {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #535353;
+}
+
+.staff-row-vip {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #be8c32;
+  border-bottom: 1px solid #be8c32;
+}
+
+.staff-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.staff-row-actions .btn-primary,
+.staff-row-actions .btn-outline {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.65rem;
+}
+
+.staff-empty {
+  padding: 1rem 0;
+  color: #535353;
+  font-size: 0.9rem;
+}
+
+/* Aside */
+.staff-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.staff-aside-card {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  padding: 1.25rem;
+}
+
+.staff-aside-card--meeting {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+.staff-aside-card--meeting .staff-aside-label {
+  color: #be8c32;
+}
+
+.staff-aside-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #535353;
+  margin-bottom: 0.5rem;
+}
+
+.staff-aside-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.staff-aside-card p {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+  color: #535353;
+}
+
+.staff-aside-card--meeting p {
+  color: #eeeeee;
+}
+
+.staff-weather-temp {
+  font-family: 'Noto Serif', serif;
+  font-size: 2rem;
+  color: #be8c32;
+  margin: 0.25rem 0;
+}
+
+/* States */
+.staff-state {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: #535353;
+  background: #fff;
+  border: 1px solid #e2e2e2;
+}
+
+.staff-state--error {
+  border-color: #ba1a1a;
+  color: #ba1a1a;
+}
+
+.staff-skeleton {
+  display: grid;
+  gap: 1rem;
+}
+
+.staff-skeleton-block {
+  height: 5rem;
+  background: linear-gradient(90deg, #eeeeee 25%, #f9f9f9 50%, #eeeeee 75%);
+  background-size: 200% 100%;
+  animation: staff-shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes staff-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .staff-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .staff-dash-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .staff-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .staff-row {
+    flex-direction: column;
+  }
+}

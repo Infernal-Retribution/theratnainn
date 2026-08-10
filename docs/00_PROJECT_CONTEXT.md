@@ -55,7 +55,7 @@ Living source of truth for the **staff portal rebuild**. Guest-site facts remain
 
 | Order | Panel / folder | Status |
 |-------|----------------|--------|
-| 1 | `staff_dashboard` | ☐ |
+| 1 | `staff_dashboard` | Done |
 | 2 | `bookings_management` | ☐ |
 | 3 | `check_in_out` | ☐ |
 | 4 | `rooms_management` | ☐ |

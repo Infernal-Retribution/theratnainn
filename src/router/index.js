@@ -7,6 +7,7 @@ import SeminarView from '../views/SeminarView.vue'
 import AboutView from '../views/AboutView.vue'
 import StaffLayout from '../views/staff/StaffLayout.vue'
 import StaffPlaceholderView from '../views/staff/StaffPlaceholderView.vue'
+import StaffDashboardView from '../views/staff/StaffDashboardView.vue'
 
 const staffRoles = {
   both: ['super_admin', 'staff'],
@@ -29,7 +30,7 @@ const routes = [
       {
         path: 'dashboard',
         name: 'staff-dashboard',
-        component: StaffPlaceholderView,
+        component: StaffDashboardView,
         meta: { roles: staffRoles.both },
       },
       {
