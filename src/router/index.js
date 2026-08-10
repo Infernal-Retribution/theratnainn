@@ -8,6 +8,7 @@ import AboutView from '../views/AboutView.vue'
 import StaffLayout from '../views/staff/StaffLayout.vue'
 import StaffPlaceholderView from '../views/staff/StaffPlaceholderView.vue'
 import StaffDashboardView from '../views/staff/StaffDashboardView.vue'
+import CheckInOutView from '../views/staff/CheckInOutView.vue'
 
 const staffRoles = {
   both: ['super_admin', 'staff'],
@@ -42,7 +43,7 @@ const routes = [
       {
         path: 'checkin',
         name: 'staff-checkin',
-        component: StaffPlaceholderView,
+        component: CheckInOutView,
         meta: { roles: staffRoles.both },
       },
       {

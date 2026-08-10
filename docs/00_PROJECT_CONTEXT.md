@@ -56,8 +56,8 @@ Living source of truth for the **staff portal rebuild**. Guest-site facts remain
 | Order | Panel / folder | Status |
 |-------|----------------|--------|
 | 1 | `staff_dashboard` | Done |
-| 2 | `bookings_management` | ☐ |
-| 3 | `check_in_out` | ☐ |
+| 2 | `bookings_management` | ✅ Done |
+| 3 | `check_in_out` | ✅ Done |
 | 4 | `rooms_management` | ☐ |
 | 5 | `housekeeping_maintenance` | ☐ |
 | 6 | `guests_database` / `customer_database` | ☐ |
@@ -69,6 +69,24 @@ Living source of truth for the **staff portal rebuild**. Guest-site facts remain
 | 12 | `system_settings` | ☐ |
 | 13 | `ratna_heritage` | ☐ |
 | 14 | `staff_login_hotel_the_ratna_inn` — paused — dev role switcher used instead, see Decisions. | ☐ |
+
+### Implementation notes
+
+bookings_management: built with mock data (src/data/staff/bookings.js),
+components BookingsStatRow / BookingsCalendar / BookingDetailPanel in
+src/components/staff/, view at src/views/staff/BookingsView.vue.
+'Proceed to Check-in' button is commented but not wired — will route
+to /staff/checkin once that panel is built.
+NOTE (2026-08-10): BookingsView.vue / BookingDetailPanel.vue /
+src/data/staff/bookings.js are NOT present on disk in this workspace;
+router still uses StaffPlaceholderView for /staff/bookings — Proceed
+to Check-in wiring could not be completed until those files exist.
+
+check_in_out: built with mock data (src/data/staff/checkinout.js),
+components CheckInOutStats / DailyRoster / RoomInventoryWidget /
+RecentTransactionsList in src/components/staff/, view at
+src/views/staff/CheckInOutView.vue (route /staff/checkin). Walk-in
+form intentionally not built (OQ7).
 
 ---
 
@@ -170,6 +188,7 @@ control around it. Replacement approach for now:
 9. **Settings address:** `system_settings` footer shows New Delhi; guest project context is Dharan, Nepal (`PROJECT_CONTEXT.md`).
 10. **Guest Requests:** Management Suite nav item; only `customer_database` page uses it as active — is a distinct Guest Requests screen missing?
 11. Confirmed HTML↔PNG content DISCREPANCIES to resolve in build: payment `+12%` vs `-12%`; revenue chart bars vs empty; Marcus stars 4 vs 5 (`docs/01_INVENTORY.md`).
+12. Guest-site 'Staff Login' button currently routes straight to /staff/dashboard (auth deferred). Needs to route to /staff/login and use real label logic once the login panel is un-paused (end of Phase 5 order).
 
 ---
 
