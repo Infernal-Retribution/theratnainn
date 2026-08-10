@@ -115,6 +115,8 @@ view RevenueDashboardView.vue → /staff/revenue (admin only). NPR
 currency ($ → NPR). Chart bars from code.html heights (not empty PNG).
 No glass-card. Export CSV / Generate Report / View All Activity stubbed.
 
+Verified 2026-08-10: all 9 panels through revenue_dashboard confirmed built and routed correctly (view files exist, routes point to real components, not placeholders). No drift found.
+
 ---
 
 ## Decisions
