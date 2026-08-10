@@ -63,7 +63,7 @@ Living source of truth for the **staff portal rebuild**. Guest-site facts remain
 | 6 | `guests_database` / `customer_database` | ✅ Done |
 | 7 | `payment_verification` | ✅ Done |
 | 8 | `revenue_dashboard` | ✅ Done |
-| 9 | `menu_management` / `guest_orders_management` | ☐ |
+| 9 | `menu_management` / `guest_orders_management` | ✅ Done |
 | 10 | `messages` | ☐ |
 | 11 | `staff_management` | ☐ |
 | 12 | `system_settings` | ☐ |
@@ -116,6 +116,13 @@ currency ($ → NPR). Chart bars from code.html heights (not empty PNG).
 No glass-card. Export CSV / Generate Report / View All Activity stubbed.
 
 Verified 2026-08-10: all 9 panels through revenue_dashboard confirmed built and routed correctly (view files exist, routes point to real components, not placeholders). No drift found.
+
+menu_management + guest_orders_management: built as a pair, menu Super
+Admin only, orders both roles per Decisions judgment call. Menu→Orders
+visibility filter connection verified working. Several buttons remain
+non-functional stubs (Create New Item, Print Menu, View Full Inventory,
+bulk visibility actions, Add Order to Account, order row more_vert,
+View All Historical Orders) — deferred, not forgotten.
 
 ---
 
@@ -203,6 +210,10 @@ control around it. Replacement approach for now:
   you can see the role-gating UI behavior even without real auth.
 
 ---
+
+## Backlog
+
+Non-functional stub buttons across built panels need a pass once all panels are visually complete — list to revisit: menu/orders stubs above, plus earlier panels' Assign Staff (dashboard/housekeeping), Modify/Send Invoice (bookings), Export CSV/Add New Guest (customers), Manual Entry/Export Report (payments), Generate Report/Export CSV (revenue).
 
 ## Open Questions
 
