@@ -60,7 +60,7 @@ Living source of truth for the **staff portal rebuild**. Guest-site facts remain
 | 3 | `check_in_out` | ✅ Done |
 | 4 | `rooms_management` | ✅ Done |
 | 5 | `housekeeping_maintenance` | ✅ Done |
-| 6 | `guests_database` / `customer_database` | ☐ |
+| 6 | `guests_database` / `customer_database` | ✅ Done |
 | 7 | `payment_verification` | ☐ |
 | 8 | `revenue_dashboard` | ☐ |
 | 9 | `menu_management` / `guest_orders_management` | ☐ |
@@ -94,6 +94,17 @@ housekeeping_maintenance: built with mock data
 src/views/staff/HousekeepingView.vue, route wired to
 /staff/housekeeping. Dashboard's 'View Log' now routes here. 'Assign
 Staff' remains a stub — no assignment UI built yet.
+
+guests_database: derived in-house view (src/data/staff/guestsInHouse.js)
+from checkinout (+ bookings enrich); minimal roster enrichment fields
+added to checkinout.js. View GuestsInHouseView.vue → /staff/guests.
+Stats: In-House Now + Upcoming Arrivals only. Register New Guest hidden
+(CRM). Rooms Manage Guest → /staff/guests.
+
+customer_database: standalone CRM mock (src/data/staff/customers.js),
+view CustomerDatabaseView.vue → /staff/customers (admin only). Sharp
+loyalty badges (not rounded). Export CSV / Add New Guest / View Details
+stubbed. No Guest Requests screen (OQ10).
 
 ---
 

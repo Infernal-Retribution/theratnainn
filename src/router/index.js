@@ -12,6 +12,8 @@ import BookingsView from '../views/staff/BookingsView.vue'
 import CheckInOutView from '../views/staff/CheckInOutView.vue'
 import RoomsManagementView from '../views/staff/RoomsManagementView.vue'
 import HousekeepingView from '../views/staff/HousekeepingView.vue'
+import GuestsInHouseView from '../views/staff/GuestsInHouseView.vue'
+import CustomerDatabaseView from '../views/staff/CustomerDatabaseView.vue'
 
 const staffRoles = {
   both: ['super_admin', 'staff'],
@@ -64,13 +66,13 @@ const routes = [
       {
         path: 'guests',
         name: 'staff-guests',
-        component: StaffPlaceholderView,
+        component: GuestsInHouseView,
         meta: { roles: staffRoles.both },
       },
       {
         path: 'customers',
         name: 'staff-customers',
-        component: StaffPlaceholderView,
+        component: CustomerDatabaseView,
         meta: { roles: staffRoles.admin },
       },
       {

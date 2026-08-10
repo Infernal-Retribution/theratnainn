@@ -1,6 +1,9 @@
 // MOCK — check-in/out panel data (05_BUILD_SPEC.md ### Check-in / Check-out)
-// Shape: roster[{ guestName, roomType, roomNumber, status, balanceNpr|null, actionsAllowed }],
+// Shape: roster[{ guestName, roomType, roomNumber, status, balanceNpr|null, actionsAllowed,
+//                 email?, preferences?, totalSpentNpr?, lastStayOrActiveRange?, isVip?, isReturning? }],
 //        stats, inventoryByCategory, recentTransactions[{ room, label, amountNpr, time, method }]
+// Extra roster fields: minimal enrichment for derived guests_database in-house view
+// (05_BUILD_SPEC.md ### Guests Database — Decisions: derived, not a standalone table).
 
 export const checkInOutMock = {
   stats: {
@@ -17,6 +20,12 @@ export const checkInOutMock = {
       status: 'Confirmed Arrival',
       balanceNpr: null,
       actionsAllowed: ['check_in'],
+      email: 'alister.v@example.com',
+      preferences: ['High Floor', 'Early Check-in'],
+      totalSpentNpr: 649900,
+      lastStayOrActiveRange: 'Oct 12 - Oct 15, 2023',
+      isVip: true,
+      isReturning: true,
     },
     {
       guestName: 'Elena Rodriguez',
@@ -25,6 +34,12 @@ export const checkInOutMock = {
       status: 'Due Departure',
       balanceNpr: 166160,
       actionsAllowed: ['settle_payment', 'check_out'],
+      email: 'elena.rod@luxury.com',
+      preferences: ['Vegan Meals', 'Spa Member'],
+      totalSpentNpr: 1624147,
+      lastStayOrActiveRange: 'Active (Oct 20 - Present)',
+      isVip: true,
+      isReturning: true,
     },
     {
       guestName: 'Marcus Sterling',
@@ -33,6 +48,12 @@ export const checkInOutMock = {
       status: 'Checked-in',
       balanceNpr: null,
       actionsAllowed: ['details'],
+      email: 'm.thorne@global.net',
+      preferences: ['Business Desk'],
+      totalSpentNpr: 160800,
+      lastStayOrActiveRange: 'Active (Oct 18 - Present)',
+      isVip: false,
+      isReturning: true,
     },
     {
       guestName: 'Priya Sharma',
@@ -41,6 +62,12 @@ export const checkInOutMock = {
       status: 'Confirmed Arrival',
       balanceNpr: null,
       actionsAllowed: ['check_in'],
+      email: 'priya.sharma@example.com',
+      preferences: ['Early Check-in'],
+      totalSpentNpr: 0,
+      lastStayOrActiveRange: 'Arriving today',
+      isVip: false,
+      isReturning: false,
     },
     {
       guestName: 'Julian Chen',
@@ -49,6 +76,12 @@ export const checkInOutMock = {
       status: 'Due Departure',
       balanceNpr: 0,
       actionsAllowed: ['check_out'],
+      email: 'j.chen@example.com',
+      preferences: ['Late Check-out'],
+      totalSpentNpr: 48240,
+      lastStayOrActiveRange: 'Active (Oct 19 - Present)',
+      isVip: false,
+      isReturning: true,
     },
     {
       guestName: 'Sarah Jenkins',
@@ -57,6 +90,12 @@ export const checkInOutMock = {
       status: 'Confirmed Arrival',
       balanceNpr: 45200,
       actionsAllowed: ['settle_payment', 'check_in'],
+      email: 's.jenkins@techcorp.com',
+      preferences: ['Late Check-out'],
+      totalSpentNpr: 112560,
+      lastStayOrActiveRange: 'Sep 15 - Sep 18, 2023',
+      isVip: false,
+      isReturning: true,
     },
     {
       guestName: 'Omar Hassan',
@@ -65,6 +104,12 @@ export const checkInOutMock = {
       status: 'Checked-in',
       balanceNpr: null,
       actionsAllowed: ['details'],
+      email: 'omar.hassan@example.com',
+      preferences: ['High Floor'],
+      totalSpentNpr: 28140,
+      lastStayOrActiveRange: 'Active (Oct 21 - Present)',
+      isVip: false,
+      isReturning: false,
     },
     {
       guestName: 'Amelia Brooks',
@@ -73,6 +118,12 @@ export const checkInOutMock = {
       status: 'Due Departure',
       balanceNpr: 12800,
       actionsAllowed: ['settle_payment', 'check_out'],
+      email: 'a.brooks@example.com',
+      preferences: ['Spa Member', 'Early Check-in'],
+      totalSpentNpr: 375200,
+      lastStayOrActiveRange: 'Active (Oct 17 - Present)',
+      isVip: true,
+      isReturning: true,
     },
   ],
   inventoryByCategory: {

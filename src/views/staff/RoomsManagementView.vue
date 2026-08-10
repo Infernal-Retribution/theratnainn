@@ -1,11 +1,13 @@
 <script setup>
 import { onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import '../../assets/staff.css'
 import { fetchRooms } from '../../data/staff/rooms.js'
 import RoomInventoryStats from '../../components/staff/RoomInventoryStats.vue'
 import StaffRoomCard from '../../components/staff/StaffRoomCard.vue'
 import RoomInventoryToolbar from '../../components/staff/RoomInventoryToolbar.vue'
 
+const router = useRouter()
 const status = ref('loading') // loading | ready | error
 const data = ref(null)
 
@@ -24,8 +26,11 @@ function stub(action, payload) {
 }
 
 function onManageGuest(room) {
-  // TODO: navigate to /staff/guests once that panel exists (see 03_BLUEPRINT.md evidenced connection).
-  stub('manage-guest', room)
+  // 03_BLUEPRINT.md evidenced connection: rooms_management → guests_database
+  router.push({
+    name: 'staff-guests',
+    query: { room: room.number },
+  })
 }
 
 function onEdit(room) {
