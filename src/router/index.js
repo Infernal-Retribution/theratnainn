@@ -6,7 +6,6 @@ import DiningView from '../views/DiningView.vue'
 import SeminarView from '../views/SeminarView.vue'
 import AboutView from '../views/AboutView.vue'
 import StaffLayout from '../views/staff/StaffLayout.vue'
-import StaffPlaceholderView from '../views/staff/StaffPlaceholderView.vue'
 import StaffDashboardView from '../views/staff/StaffDashboardView.vue'
 import BookingsView from '../views/staff/BookingsView.vue'
 import CheckInOutView from '../views/staff/CheckInOutView.vue'
@@ -20,6 +19,7 @@ import MenuManagementView from '../views/staff/MenuManagementView.vue'
 import GuestOrdersView from '../views/staff/GuestOrdersView.vue'
 import MessagesView from '../views/staff/MessagesView.vue'
 import StaffManagementView from '../views/staff/StaffManagementView.vue'
+import SystemSettingsView from '../views/staff/SystemSettingsView.vue'
 
 const staffRoles = {
   both: ['super_admin', 'staff'],
@@ -120,7 +120,7 @@ const routes = [
       {
         path: 'settings',
         name: 'staff-settings',
-        component: StaffPlaceholderView,
+        component: SystemSettingsView,
         meta: { roles: staffRoles.admin },
       },
     ],

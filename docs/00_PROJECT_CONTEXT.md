@@ -65,7 +65,7 @@ Living source of truth for the **staff portal rebuild**. Guest-site facts remain
 | 8 | `revenue_dashboard` | ✅ Done |
 | 9 | `menu_management` / `guest_orders_management` | ✅ Done |
 | 10 | `messages` | ✅ Done |
-| 11 | `staff_management` | ☐ |
+| 11 | `staff_management` | ✅ Done |
 | 12 | `system_settings` | ☐ |
 | 13 | `ratna_heritage` | ☐ |
 | 14 | `staff_login_hotel_the_ratna_inn` — paused — dev role switcher used instead, see Decisions. | ☐ |
@@ -130,6 +130,13 @@ MessageChannelDetails) at src/views/staff/MessagesView.vue,
 route wired to /staff/messages, both roles. Send message and quick
 alert buttons are genuinely functional (append to selected thread),
 not stubs. Archive All Chats and View All Files remain stubs.
+
+staff_management: built with mock data (src/data/staff/team.js), view
+at src/views/staff/StaffManagementView.vue, route wired to /staff/team,
+Super Admin only. Department/status filters confirmed working. Marcus
+star rating deliberately set to 4 (per existing HTML-preferred
+resolution of the code.html/screen.png discrepancy). Onboard New Staff
+and row more_vert remain stubs — contents not verified in blueprint.
 
 ---
 
