@@ -61,7 +61,7 @@ Living source of truth for the **staff portal rebuild**. Guest-site facts remain
 | 4 | `rooms_management` | ✅ Done |
 | 5 | `housekeeping_maintenance` | ✅ Done |
 | 6 | `guests_database` / `customer_database` | ✅ Done |
-| 7 | `payment_verification` | ☐ |
+| 7 | `payment_verification` | ✅ Done |
 | 8 | `revenue_dashboard` | ☐ |
 | 9 | `menu_management` / `guest_orders_management` | ☐ |
 | 10 | `messages` | ☐ |
@@ -95,16 +95,19 @@ src/views/staff/HousekeepingView.vue, route wired to
 /staff/housekeeping. Dashboard's 'View Log' now routes here. 'Assign
 Staff' remains a stub — no assignment UI built yet.
 
-guests_database: derived in-house view (src/data/staff/guestsInHouse.js)
-from checkinout (+ bookings enrich); minimal roster enrichment fields
-added to checkinout.js. View GuestsInHouseView.vue → /staff/guests.
-Stats: In-House Now + Upcoming Arrivals only. Register New Guest hidden
-(CRM). Rooms Manage Guest → /staff/guests.
+guests_database + customer_database: built as two separate panels per
+the Guest panel split decision. guests_database derives in-house guest
+data from bookings.js/checkinout.js (src/data/staff/guestsInHouse.js),
+route /staff/guests, both roles have access. customer_database uses
+standalone mock data (src/data/staff/customers.js), route
+/staff/customers, Super Admin only. 'Guest Requests' screen still not
+built — remains an open question.
 
-customer_database: standalone CRM mock (src/data/staff/customers.js),
-view CustomerDatabaseView.vue → /staff/customers (admin only). Sharp
-loyalty badges (not rounded). Export CSV / Add New Guest / View Details
-stubbed. No Guest Requests screen (OQ10).
+payment_verification: built with mock data (src/data/staff/payments.js),
+view PaymentVerificationView.vue → /staff/payments (admin only).
+FonePay only — Visa/Bank Transfer/UPI omitted (deferred). NPR currency.
+Verified-today trend uses HTML +12% (not PNG -12%). Export Report /
+Manual Entry / Verify / Receipt / Flag stubbed.
 
 ---
 
