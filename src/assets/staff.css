@@ -3389,6 +3389,202 @@
   }
 }
 
+/* —— Staff Management / Team —— */
+.team-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.team-directory,
+.team-pulse,
+.team-tasks {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.team-directory-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+}
+
+.team-directory-head h2 {
+  font-size: 1.15rem;
+  color: #000;
+}
+
+.team-directory-head p {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: #535353;
+}
+
+.team-directory-filters {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.team-directory-filters .form-field {
+  min-width: 10rem;
+  margin: 0;
+}
+
+.team-table-wrap {
+  overflow-x: auto;
+}
+
+.team-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.team-table th,
+.team-table td {
+  text-align: left;
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid #eeeeee;
+  vertical-align: middle;
+}
+
+.team-table th {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #535353;
+  font-weight: 500;
+}
+
+.team-name {
+  font-weight: 600;
+  color: #000;
+}
+
+.team-stars {
+  display: inline-flex;
+  gap: 0.1rem;
+  letter-spacing: 0;
+}
+
+.team-star {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.team-star--filled {
+  color: #be8c32;
+}
+
+.team-star--empty {
+  color: #dddddd;
+}
+
+.team-duty {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid #e2e2e2;
+}
+
+.team-duty--on {
+  border-color: #be8c32;
+  color: #be8c32;
+}
+
+.team-duty--off {
+  color: #535353;
+}
+
+.team-directory-foot {
+  margin-top: 1rem;
+}
+
+.team-lower {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 0.25rem;
+}
+
+.team-pulse-list,
+.team-task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.team-pulse-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.team-pulse-meta strong {
+  color: #000;
+}
+
+.team-pulse-meta span {
+  color: #be8c32;
+  font-family: 'Noto Serif', serif;
+}
+
+.team-pulse-track {
+  height: 0.5rem;
+  background: #eeeeee;
+  border: 1px solid #e2e2e2;
+}
+
+.team-pulse-fill {
+  height: 100%;
+  background: #be8c32;
+}
+
+.team-task-row {
+  padding: 0.85rem 0;
+  border-top: 1px solid #eeeeee;
+}
+
+.team-task-row:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.team-task-row strong {
+  display: block;
+  font-family: 'Noto Serif', serif;
+  font-weight: 400;
+  font-size: 1rem;
+  color: #000;
+  margin-bottom: 0.25rem;
+}
+
+.team-task-row p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #535353;
+}
+
+@media (max-width: 960px) {
+  .team-lower {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* States */
 .staff-state {
   padding: 2rem 1rem;

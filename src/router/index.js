@@ -19,6 +19,7 @@ import RevenueDashboardView from '../views/staff/RevenueDashboardView.vue'
 import MenuManagementView from '../views/staff/MenuManagementView.vue'
 import GuestOrdersView from '../views/staff/GuestOrdersView.vue'
 import MessagesView from '../views/staff/MessagesView.vue'
+import StaffManagementView from '../views/staff/StaffManagementView.vue'
 
 const staffRoles = {
   both: ['super_admin', 'staff'],
@@ -113,7 +114,7 @@ const routes = [
       {
         path: 'team',
         name: 'staff-team',
-        component: StaffPlaceholderView,
+        component: StaffManagementView,
         meta: { roles: staffRoles.admin },
       },
       {
