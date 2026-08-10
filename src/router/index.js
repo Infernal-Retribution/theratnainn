@@ -5,6 +5,13 @@ import BookingView from '../views/BookingView.vue'
 import DiningView from '../views/DiningView.vue'
 import SeminarView from '../views/SeminarView.vue'
 import AboutView from '../views/AboutView.vue'
+import StaffLayout from '../views/staff/StaffLayout.vue'
+import StaffPlaceholderView from '../views/staff/StaffPlaceholderView.vue'
+
+const staffRoles = {
+  both: ['super_admin', 'staff'],
+  admin: ['super_admin'],
+}
 
 const routes = [
   { path: '/', name: 'home', component: HomeView },
@@ -13,6 +20,98 @@ const routes = [
   { path: '/dining', name: 'dining', component: DiningView },
   { path: '/seminar', name: 'seminar', component: SeminarView },
   { path: '/about', name: 'about', component: AboutView },
+  {
+    path: '/staff',
+    name: 'staff',
+    component: StaffLayout,
+    redirect: '/staff/dashboard',
+    children: [
+      {
+        path: 'dashboard',
+        name: 'staff-dashboard',
+        component: StaffPlaceholderView,
+        meta: { roles: staffRoles.both },
+      },
+      {
+        path: 'bookings',
+        name: 'staff-bookings',
+        component: StaffPlaceholderView,
+        meta: { roles: staffRoles.both },
+      },
+      {
+        path: 'checkin',
+        name: 'staff-checkin',
+        component: StaffPlaceholderView,
+        meta: { roles: staffRoles.both },
+      },
+      {
+        path: 'rooms',
+        name: 'staff-rooms',
+        component: StaffPlaceholderView,
+        meta: { roles: staffRoles.both },
+      },
+      {
+        path: 'housekeeping',
+        name: 'staff-housekeeping',
+        component: StaffPlaceholderView,
+        meta: { roles: staffRoles.both },
+      },
+      {
+        path: 'guests',
+        name: 'staff-guests',
+        component: StaffPlaceholderView,
+        meta: { roles: staffRoles.both },
+      },
+      {
+        path: 'customers',
+        name: 'staff-customers',
+        component: StaffPlaceholderView,
+        meta: { roles: staffRoles.admin },
+      },
+      {
+        path: 'payments',
+        name: 'staff-payments',
+        component: StaffPlaceholderView,
+        meta: { roles: staffRoles.admin },
+      },
+      {
+        path: 'revenue',
+        name: 'staff-revenue',
+        component: StaffPlaceholderView,
+        meta: { roles: staffRoles.admin },
+      },
+      {
+        path: 'menu',
+        name: 'staff-menu',
+        component: StaffPlaceholderView,
+        meta: { roles: staffRoles.admin },
+      },
+      {
+        path: 'orders',
+        name: 'staff-orders',
+        component: StaffPlaceholderView,
+        meta: { roles: staffRoles.both },
+      },
+      {
+        path: 'messages',
+        name: 'staff-messages',
+        component: StaffPlaceholderView,
+        meta: { roles: staffRoles.both },
+      },
+      {
+        path: 'team',
+        name: 'staff-team',
+        component: StaffPlaceholderView,
+        meta: { roles: staffRoles.admin },
+      },
+      {
+        path: 'settings',
+        name: 'staff-settings',
+        component: StaffPlaceholderView,
+        meta: { roles: staffRoles.admin },
+      },
+    ],
+  },
 ]
 
 const router = createRouter({
