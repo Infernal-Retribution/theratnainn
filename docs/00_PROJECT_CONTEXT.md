@@ -83,11 +83,11 @@ RecentTransactionsList in src/components/staff/, view at
 src/views/staff/CheckInOutView.vue (route /staff/checkin). Walk-in
 form intentionally not built (OQ7).
 
-rooms_management: verified/completed 2026-08-10 — mock src/data/staff/rooms.js
-(8 evidenced cards; totalUnits 17 copy per code.html; remaining units
-NOT YET VERIFIED). Components RoomInventoryStats / StaffRoomCard /
-RoomInventoryToolbar; view RoomsManagementView.vue; route /staff/rooms.
-Manage Guest stubbed with TODO → /staff/guests (03_BLUEPRINT.md).
+rooms_management: built with mock data (src/data/staff/rooms.js),
+staff-specific room card/grid (not guest RoomCard) in
+src/components/staff/, view at src/views/staff/RoomsManagementView.vue,
+route wired to /staff/rooms. 'Manage Guest' action left as TODO comment
+— will route to /staff/guests once guests_database panel exists.
 
 ---
 
