@@ -455,6 +455,308 @@
   text-underline-offset: 3px;
 }
 
+/* Revenue Dashboard (05_BUILD_SPEC.md ### Revenue Dashboard)
+   Chart bars from code.html heights — not empty PNG. No glass-card styles. */
+.rev-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.rev-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.rev-search {
+  margin-bottom: 1.25rem;
+  max-width: 28rem;
+}
+
+.rev-search .form-label {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.rev-trend--up {
+  color: #15803d !important;
+  font-weight: 600;
+}
+
+.rev-trend--down {
+  color: #ba1a1a !important;
+  font-weight: 600;
+}
+
+.rev-main-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  align-items: stretch;
+}
+
+.rev-chart {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  padding: 1.5rem;
+}
+
+.rev-chart-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.rev-chart-header h2 {
+  font-size: 1.25rem;
+}
+
+.rev-chart-legend {
+  display: flex;
+  gap: 1rem;
+}
+
+.rev-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #535353;
+}
+
+.rev-swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.rev-swatch--income {
+  background: #be8c32;
+}
+
+.rev-swatch--expense {
+  background: #000;
+}
+
+.rev-chart-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: 300px;
+  padding: 0 0.5rem;
+}
+
+.rev-chart-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+  min-width: 0;
+}
+
+.rev-chart-stack {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  min-height: 0;
+}
+
+.rev-bar {
+  width: 100%;
+  min-height: 4px;
+}
+
+.rev-bar--income {
+  background: #be8c32;
+}
+
+.rev-bar--expense {
+  background: #000;
+}
+
+.rev-chart-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #535353;
+}
+
+.rev-expenses {
+  background: #000;
+  color: #fff;
+  padding: 1.5rem;
+}
+
+.rev-expenses h2 {
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 1.5rem;
+}
+
+.rev-expense-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.rev-expense-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rev-expense-track {
+  height: 4px;
+  background: #374151;
+  width: 100%;
+}
+
+.rev-expense-fill {
+  height: 100%;
+  background: #be8c32;
+}
+
+.rev-expense-note {
+  margin: 1.5rem 0 0;
+  padding: 0.85rem;
+  border: 1px solid #374151;
+  font-family: 'Noto Serif', serif;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: #cfc4c5;
+}
+
+.rev-tx {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  padding: 1.5rem;
+}
+
+.rev-tx-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.rev-tx-header h2 {
+  font-size: 1.25rem;
+}
+
+.rev-view-all {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #be8c32;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.rev-tx-scroll {
+  overflow-x: auto;
+}
+
+.rev-tx-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.rev-tx-table th {
+  padding: 0.75rem 0.5rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #535353;
+  font-weight: 700;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.rev-tx-table td {
+  padding: 0.9rem 0.5rem;
+  border-top: 1px solid #f3f3f3;
+  font-size: 0.875rem;
+  vertical-align: middle;
+}
+
+.rev-tx-id {
+  font-family: ui-monospace, monospace;
+}
+
+.rev-tx-cat {
+  display: inline-block;
+  padding: 0.2rem 0.45rem;
+  background: #f3f3f3;
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rev-tx-party {
+  font-weight: 700;
+}
+
+.rev-tx-amount {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rev-tx-status {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rev-tx-status[data-status='verified'] {
+  color: #15803d;
+}
+
+.rev-tx-status[data-status='pending'] {
+  color: #be8c32;
+}
+
+@media (max-width: 960px) {
+  .rev-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rev-chart-bars {
+    height: 220px;
+  }
+}
+
 /* Payment Verification (05_BUILD_SPEC.md ### Payment Verification) */
 .pay-header {
   display: flex;

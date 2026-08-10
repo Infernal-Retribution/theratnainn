@@ -62,7 +62,7 @@ Living source of truth for the **staff portal rebuild**. Guest-site facts remain
 | 5 | `housekeeping_maintenance` | ✅ Done |
 | 6 | `guests_database` / `customer_database` | ✅ Done |
 | 7 | `payment_verification` | ✅ Done |
-| 8 | `revenue_dashboard` | ☐ |
+| 8 | `revenue_dashboard` | ✅ Done |
 | 9 | `menu_management` / `guest_orders_management` | ☐ |
 | 10 | `messages` | ☐ |
 | 11 | `staff_management` | ☐ |
@@ -104,10 +104,16 @@ standalone mock data (src/data/staff/customers.js), route
 built — remains an open question.
 
 payment_verification: built with mock data (src/data/staff/payments.js),
-view PaymentVerificationView.vue → /staff/payments (admin only).
-FonePay only — Visa/Bank Transfer/UPI omitted (deferred). NPR currency.
-Verified-today trend uses HTML +12% (not PNG -12%). Export Report /
-Manual Entry / Verify / Receipt / Flag stubbed.
+view at src/views/staff/PaymentVerificationView.vue, route wired to
+/staff/payments, Super Admin only per role matrix (route itself still
+technically reachable by direct URL — auth deferred). FonePay-only per
+Decisions; Visa/Bank Transfer/UPI intentionally not built. Currency
+corrected to NPR (blueprint used ₹).
+
+revenue_dashboard: built with mock data (src/data/staff/revenue.js),
+view RevenueDashboardView.vue → /staff/revenue (admin only). NPR
+currency ($ → NPR). Chart bars from code.html heights (not empty PNG).
+No glass-card. Export CSV / Generate Report / View All Activity stubbed.
 
 ---
 
