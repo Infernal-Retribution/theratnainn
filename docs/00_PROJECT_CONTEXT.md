@@ -59,7 +59,7 @@ Living source of truth for the **staff portal rebuild**. Guest-site facts remain
 | 2 | `bookings_management` | ✅ Done |
 | 3 | `check_in_out` | ✅ Done |
 | 4 | `rooms_management` | ✅ Done |
-| 5 | `housekeeping_maintenance` | ☐ |
+| 5 | `housekeeping_maintenance` | ✅ Done |
 | 6 | `guests_database` / `customer_database` | ☐ |
 | 7 | `payment_verification` | ☐ |
 | 8 | `revenue_dashboard` | ☐ |
@@ -88,6 +88,13 @@ staff-specific room card/grid (not guest RoomCard) in
 src/components/staff/, view at src/views/staff/RoomsManagementView.vue,
 route wired to /staff/rooms. 'Manage Guest' action left as TODO comment
 — will route to /staff/guests once guests_database panel exists.
+
+housekeeping_maintenance: built with mock data (src/data/staff/housekeeping.js),
+components HousekeepingCounters / HousekeepingRoomGrid / MaintenanceLog /
+HousekeepingRosters; view at src/views/staff/HousekeepingView.vue; route
+/staff/housekeeping. Status border: bottom (HTML), not top (PNG). Dirty
+accent uses #BE8C32 not amber. Dashboard View Log → /staff/housekeeping;
+Assign Staff remains stubbed.
 
 ---
 

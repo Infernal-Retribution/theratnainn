@@ -455,6 +455,422 @@
   text-underline-offset: 3px;
 }
 
+/* Housekeeping & Maintenance (05_BUILD_SPEC.md ### Housekeeping & Maintenance)
+   Status border DISCREPANCY (01_INVENTORY.md): HTML uses border-b-2 (bottom);
+   screen.png reads as top borders. Choice: bottom border to match code.html. */
+.hk-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.hk-header-main {
+  flex: 1;
+  min-width: 14rem;
+}
+
+.hk-header-main h1 {
+  font-size: 2rem;
+}
+
+.hk-counters {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  border-left: 1px solid #e2e2e2;
+  padding-left: 2rem;
+  min-height: 4rem;
+}
+
+.hk-counter {
+  text-align: center;
+}
+
+.hk-counter .staff-metric-value {
+  font-size: 1.5rem;
+}
+
+.staff-metric-value--gold {
+  color: #be8c32;
+}
+
+.hk-search {
+  margin-bottom: 1.25rem;
+  max-width: 28rem;
+}
+
+.hk-search .form-label {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.hk-main-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 2.5rem;
+}
+
+.hk-grid-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.hk-grid-header h2 {
+  font-size: 1.35rem;
+}
+
+.hk-floor-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.hk-floor-tab {
+  border: 1px solid #e2e2e2;
+  background: #fff;
+  padding: 0.45rem 0.9rem;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #535353;
+  cursor: pointer;
+}
+
+.hk-floor-tab--active {
+  background: #000;
+  border-color: #000;
+  color: #fff;
+}
+
+.hk-room-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.hk-room-card {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-bottom-width: 3px;
+  border-bottom-color: #eeeeee;
+  padding: 1.15rem;
+}
+
+.hk-room-card[data-status='dirty'] {
+  border-bottom-color: #be8c32;
+}
+
+.hk-room-card[data-status='repair'] {
+  border-bottom-color: #ba1a1a;
+}
+
+.hk-room-card[data-status='clean'] {
+  border-bottom-color: #e2e2e2;
+}
+
+.hk-room-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.hk-room-number {
+  font-family: 'Noto Serif', serif;
+  font-size: 1.5rem;
+  color: #000;
+  opacity: 0.25;
+}
+
+.hk-room-status {
+  padding: 0.2rem 0.45rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hk-room-status[data-status='clean'] {
+  background: #f3f3f3;
+  color: #535353;
+}
+
+.hk-room-status[data-status='dirty'] {
+  background: rgba(190, 140, 50, 0.12);
+  color: #be8c32;
+}
+
+.hk-room-status[data-status='repair'] {
+  background: #ffdad6;
+  color: #93000a;
+}
+
+.hk-room-type {
+  margin: 0 0 0.75rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #535353;
+}
+
+.hk-room-meta {
+  margin: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid #eeeeee;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1b1b1b;
+}
+
+.hk-log {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  padding: 1.35rem;
+}
+
+.hk-log-header {
+  margin-bottom: 1.25rem;
+}
+
+.hk-log-header h2 {
+  font-size: 1.25rem;
+}
+
+.hk-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.hk-log-item {
+  padding-left: 0.9rem;
+  border-left: 3px solid #e2e2e2;
+}
+
+.hk-log-item[data-priority='urgent'] {
+  border-left-color: #ba1a1a;
+}
+
+.hk-log-item[data-priority='medium'] {
+  border-left-color: #be8c32;
+}
+
+.hk-log-item--muted {
+  opacity: 0.65;
+}
+
+.hk-log-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.hk-log-priority {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hk-log-priority[data-priority='urgent'] {
+  color: #ba1a1a;
+}
+
+.hk-log-priority[data-priority='medium'] {
+  color: #be8c32;
+}
+
+.hk-log-priority[data-priority='scheduled'] {
+  color: #535353;
+}
+
+.hk-log-time {
+  font-size: 0.65rem;
+  color: #535353;
+}
+
+.hk-log-item h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+
+.hk-log-item p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #535353;
+  line-height: 1.5;
+}
+
+.hk-log-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+}
+
+.hk-log-action {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #535353;
+  cursor: pointer;
+}
+
+.hk-log-action--primary {
+  color: #000;
+  text-decoration: underline;
+  text-decoration-color: #be8c32;
+  text-underline-offset: 4px;
+}
+
+.hk-log-action:hover {
+  color: #be8c32;
+}
+
+.hk-report-btn {
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 0.85rem 1rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+}
+
+.hk-rosters {
+  border-top: 1px solid #e2e2e2;
+  padding-top: 2rem;
+}
+
+.hk-rosters-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.hk-rosters-header h2 {
+  font-size: 1.35rem;
+}
+
+.hk-schedule-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #000;
+  cursor: pointer;
+}
+
+.hk-schedule-link:hover {
+  color: #be8c32;
+}
+
+.hk-roster-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.hk-roster-card {
+  background: #eeeeee;
+  padding: 1.5rem;
+  min-height: 10rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hk-roster-card--muted {
+  opacity: 0.45;
+}
+
+.hk-roster-shift {
+  margin: 0 0 0.75rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #be8c32;
+}
+
+.hk-roster-card h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.hk-roster-meta {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #535353;
+}
+
+.hk-roster-begins {
+  margin: 1rem 0 0;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #535353;
+}
+
+@media (max-width: 1100px) {
+  .hk-room-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .hk-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hk-room-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hk-roster-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hk-counters {
+    border-left: none;
+    padding-left: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 560px) {
+  .hk-room-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Rooms Management (05_BUILD_SPEC.md ### Rooms Management) */
 .rm-header {
   display: flex;

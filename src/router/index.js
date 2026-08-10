@@ -11,6 +11,7 @@ import StaffDashboardView from '../views/staff/StaffDashboardView.vue'
 import BookingsView from '../views/staff/BookingsView.vue'
 import CheckInOutView from '../views/staff/CheckInOutView.vue'
 import RoomsManagementView from '../views/staff/RoomsManagementView.vue'
+import HousekeepingView from '../views/staff/HousekeepingView.vue'
 
 const staffRoles = {
   both: ['super_admin', 'staff'],
@@ -57,7 +58,7 @@ const routes = [
       {
         path: 'housekeeping',
         name: 'staff-housekeeping',
-        component: StaffPlaceholderView,
+        component: HousekeepingView,
         meta: { roles: staffRoles.both },
       },
       {

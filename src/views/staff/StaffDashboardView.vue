@@ -1,11 +1,13 @@
 <script setup>
 import { onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import '../../assets/staff.css'
 import { fetchDashboard } from '../../data/staff/dashboard.js'
 import StaffMetricCards from '../../components/staff/StaffMetricCards.vue'
 import StaffTodayOverview from '../../components/staff/StaffTodayOverview.vue'
 import StaffDashboardAside from '../../components/staff/StaffDashboardAside.vue'
 
+const router = useRouter()
 const status = ref('loading') // loading | ready | error
 const data = ref(null)
 
@@ -21,6 +23,11 @@ onMounted(async () => {
 
 function stub(action, payload) {
   console.log(`[staff-dashboard stub] ${action}`, payload ?? '')
+}
+
+function goToHousekeeping() {
+  // 03_BLUEPRINT.md: staff_dashboard maintenance View Log → housekeeping_maintenance
+  router.push({ name: 'staff-housekeeping' })
 }
 </script>
 
@@ -46,7 +53,7 @@ function stub(action, payload) {
 
       <StaffMetricCards
         :metrics="data.metrics"
-        @view-log="stub('view-log-banner')"
+        @view-log="goToHousekeeping"
       />
 
       <div class="staff-dash-grid">
@@ -60,7 +67,7 @@ function stub(action, payload) {
           @check-in="stub('check-in', $event)"
           @reply="stub('reply', $event)"
           @assign-staff="stub('assign-staff', $event)"
-          @view-log="stub('view-log', $event)"
+          @view-log="goToHousekeeping"
         />
 
         <StaffDashboardAside
