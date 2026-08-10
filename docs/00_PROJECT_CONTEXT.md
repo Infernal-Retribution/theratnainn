@@ -64,7 +64,7 @@ Living source of truth for the **staff portal rebuild**. Guest-site facts remain
 | 7 | `payment_verification` | ✅ Done |
 | 8 | `revenue_dashboard` | ✅ Done |
 | 9 | `menu_management` / `guest_orders_management` | ✅ Done |
-| 10 | `messages` | ☐ |
+| 10 | `messages` | ✅ Done |
 | 11 | `staff_management` | ☐ |
 | 12 | `system_settings` | ☐ |
 | 13 | `ratna_heritage` | ☐ |
@@ -123,6 +123,13 @@ visibility filter connection verified working. Several buttons remain
 non-functional stubs (Create New Item, Print Menu, View Full Inventory,
 bulk visibility actions, Add Order to Account, order row more_vert,
 View All Historical Orders) — deferred, not forgotten.
+
+messages: built with mock data (src/data/staff/messages.js),
+three-pane layout (MessageThreadList / MessageChatPane /
+MessageChannelDetails) at src/views/staff/MessagesView.vue,
+route wired to /staff/messages, both roles. Send message and quick
+alert buttons are genuinely functional (append to selected thread),
+not stubs. Archive All Chats and View All Files remain stubs.
 
 ---
 
