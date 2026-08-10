@@ -89,12 +89,11 @@ src/components/staff/, view at src/views/staff/RoomsManagementView.vue,
 route wired to /staff/rooms. 'Manage Guest' action left as TODO comment
 — will route to /staff/guests once guests_database panel exists.
 
-housekeeping_maintenance: built with mock data (src/data/staff/housekeeping.js),
-components HousekeepingCounters / HousekeepingRoomGrid / MaintenanceLog /
-HousekeepingRosters; view at src/views/staff/HousekeepingView.vue; route
-/staff/housekeeping. Status border: bottom (HTML), not top (PNG). Dirty
-accent uses #BE8C32 not amber. Dashboard View Log → /staff/housekeeping;
-Assign Staff remains stubbed.
+housekeeping_maintenance: built with mock data
+(src/data/staff/housekeeping.js), view at
+src/views/staff/HousekeepingView.vue, route wired to
+/staff/housekeeping. Dashboard's 'View Log' now routes here. 'Assign
+Staff' remains a stub — no assignment UI built yet.
 
 ---
 
