@@ -23,6 +23,11 @@ const saveUi = reactive({
 
 let toastTimer = null
 
+/** Deep-clone plain settings — structuredClone fails on Vue reactive proxies. */
+function cloneForm(obj) {
+  return JSON.parse(JSON.stringify(obj))
+}
+
 onMounted(async () => {
   try {
     const data = await fetchSettings()
@@ -37,7 +42,7 @@ onMounted(async () => {
       restrictedIp: s.restrictedIp ?? '',
       health: { ...s.health },
     }
-    savedSnapshot.value = structuredClone(form.value)
+    savedSnapshot.value = cloneForm(form.value)
     currencyOptions.value = data.currencyOptions
     timezoneOptions.value = data.timezoneOptions
     locationLabel.value = s.locationLabel
@@ -67,7 +72,7 @@ function showToast(kind, message) {
 
 function discardChanges() {
   if (!savedSnapshot.value) return
-  form.value = structuredClone(savedSnapshot.value)
+  form.value = cloneForm(savedSnapshot.value)
   saveUi.status = 'idle'
   saveUi.message = ''
 }
@@ -78,7 +83,7 @@ async function saveConfiguration() {
   saveUi.message = ''
   try {
     await saveSettings(form.value)
-    savedSnapshot.value = structuredClone(form.value)
+    savedSnapshot.value = cloneForm(form.value)
     showToast('success', 'Configuration saved.')
   } catch (err) {
     console.error('Settings save failed', err)
