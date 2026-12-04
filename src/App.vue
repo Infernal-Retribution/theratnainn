@@ -1,13 +1,15 @@
 <script setup>
+import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import NavBar from './components/NavBar.vue'
 import SiteFooter from './components/SiteFooter.vue'
 
 const route = useRoute()
+const isStaffRoute = computed(() => route.path.startsWith('/staff'))
 </script>
 
 <template>
-  <NavBar />
+  <NavBar v-if="!isStaffRoute" />
   <router-view v-slot="{ Component }">
     <transition name="fade" mode="out-in">
       <div :key="route.path" class="page-view">
@@ -15,7 +17,7 @@ const route = useRoute()
       </div>
     </transition>
   </router-view>
-  <SiteFooter />
+  <SiteFooter v-if="!isStaffRoute" />
 </template>
 
 <style scoped>
